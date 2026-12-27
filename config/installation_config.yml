@@ -1,6 +1,6 @@
-# This file contains all the installation wide configuration which controls various settings in Whisker
+# This file contains all the installation wide configuration which controls various settings in DarkWhisper
 # This is internal config and should not be modified by the user directly in database
-# Whisker might override and modify these values during the upgrade process
+# DarkWhisper might override and modify these values during the upgrade process
 # Configs which can be modified by the user are available in the dashboard under appropriate UI
 #
 # name: the name of the config referenced in the code
@@ -15,7 +15,7 @@
 
 # ------- Branding Related Config ------- #
 - name: INSTALLATION_NAME
-  value: 'Whisker'
+  value: 'DarkWhisper'
   display_title: 'Installation Name'
   description: 'The installation wide name that would be used in the dashboard, title etc.'
 - name: LOGO_THUMBNAIL
@@ -31,29 +31,29 @@
   display_title: 'Logo Dark Mode'
   description: 'The logo that would be used on the dashboard, login page etc. for dark mode'
 - name: BRAND_URL
-  value: 'https://github.com/maddixmhn/Whisker'
+  value: 'https://github.com/maddixmhn/DarkWhisper'
   display_title: 'Brand URL'
   description: 'The URL that would be used in emails under the section “Powered By”'
 - name: WIDGET_BRAND_URL
-  value: 'https://github.com/maddixmhn/Whisker'
+  value: 'https://github.com/maddixmhn/DarkWhisper'
   display_title: 'Widget Brand URL'
   description: 'The URL that would be used in the widget under the section “Powered By”'
 - name: BRAND_NAME
-  value: 'Whisker'
+  value: 'DarkWhisper'
   display_title: 'Brand Name'
   description: 'The name that would be used in emails and the widget'
 - name: TERMS_URL
-  value: 'https://github.com/maddixmhn/Whisker#license'
+  value: 'https://github.com/maddixmhn/DarkWhisper#license'
   display_title: 'Terms URL'
   description: 'The terms of service URL displayed in Signup Page'
 - name: PRIVACY_URL
-  value: 'https://github.com/maddixmhn/Whisker#license'
+  value: 'https://github.com/maddixmhn/DarkWhisper#license'
   display_title: 'Privacy URL'
   description: 'The privacy policy URL displayed in the app'
 - name: DISPLAY_MANIFEST
   value: true
-  display_title: 'Whisker Metadata'
-  description: 'Display default Whisker metadata like favicons and upgrade warnings'
+  display_title: 'DarkWhisper Metadata'
+  description: 'Display default DarkWhisper metadata like favicons and upgrade warnings'
   type: boolean
 # ------- End of Branding Related Config ------- #
 
@@ -82,7 +82,7 @@
 - name: WEBHOOK_TIMEOUT
   value: 5
   display_title: 'Webhook request timeout (seconds)'
-  description: 'Maximum time Whisker waits for a webhook response before failing the request'
+  description: 'Maximum time DarkWhisper waits for a webhook response before failing the request'
   locked: false
 - name: DIRECT_UPLOADS_ENABLED
   type: boolean
@@ -100,12 +100,12 @@
 - name: MOBILE_APP_MIN_IOS_VERSION
   value:
   display_title: 'Minimum iOS app version'
-  description: 'Oldest version of the Chatwoot iOS app that can use this installation, e.g. 4.10.0. Older apps must update before they can continue. Set it only after that version is live in the store. Leave blank to allow all versions.'
+  description: 'Oldest version of the DarkWhisper iOS app that can use this installation, e.g. 4.10.0. Older apps must update before they can continue. Set it only after that version is live in the store. Leave blank to allow all versions.'
   locked: false
 - name: MOBILE_APP_MIN_ANDROID_VERSION
   value:
   display_title: 'Minimum Android app version'
-  description: 'Oldest version of the Chatwoot Android app that can use this installation, e.g. 4.10.0. Older apps must update before they can continue. Set it only after that version is live in the store. Leave blank to allow all versions.'
+  description: 'Oldest version of the DarkWhisper Android app that can use this installation, e.g. 4.10.0. Older apps must update before they can continue. Set it only after that version is live in the store. Leave blank to allow all versions.'
   locked: false
 # ------- End of Mobile App Config ------- #
 
@@ -207,8 +207,8 @@
   value: 'https://www.chatwoot.com/captain/tools'
   locked: false
 - name: CAPTAIN_CHATWOOT_DOCS_URL
-  display_title: 'Chatwoot Docs URL'
-  description: 'Base URL of the Chatwoot help center portal that Copilot searches to answer questions about using Chatwoot, such as https://www.chatwoot.com/hc/user-guide. Copilot sends its search queries to this address. Leave blank to turn the docs search off.'
+  display_title: 'DarkWhisper Docs URL'
+  description: 'Base URL of the DarkWhisper help center portal that Copilot searches to answer questions about using DarkWhisper, such as https://www.chatwoot.com/hc/user-guide. Copilot sends its search queries to this address. Leave blank to turn the docs search off.'
   value:
   locked: false
 - name: CAPTAIN_TOOLS_GITHUB_TOKEN
@@ -279,29 +279,29 @@
   type: secret
 # ------- End of Context.dev Config ------- #
 
-# ------- Whisker Internal Config for Cloud ----#
+# ------- DarkWhisper Internal Config for Cloud ----#
 - name: DISABLE_META_INBOX_CREATION
   value: true
   display_title: 'Disable Meta Inbox Creation'
-  description: 'Disable Facebook, Instagram, and WhatsApp Embedded Signup inbox creation on Whisker during incidents'
+  description: 'Disable Facebook, Instagram, and WhatsApp Embedded Signup inbox creation on DarkWhisper during incidents'
   locked: false
   type: boolean
 - name: DISABLE_META_MESSAGE_SENDING
   value: true
   display_title: 'Disable Meta Message Sending'
-  description: 'Disable Instagram message sending on Whisker during incidents'
+  description: 'Disable Instagram message sending on DarkWhisper during incidents'
   locked: false
   type: boolean
 - name: CHATWOOT_INBOX_TOKEN
   value:
   display_title: 'Inbox Token'
-  description: 'The Whisker Inbox Token for Contact Support in Cloud'
+  description: 'The DarkWhisper Inbox Token for Contact Support in Cloud'
   locked: false
   type: secret
 - name: CHATWOOT_INBOX_HMAC_KEY
   value:
   display_title: 'Inbox HMAC Key'
-  description: 'The Whisker Inbox HMAC Key for Contact Support in Cloud'
+  description: 'The DarkWhisper Inbox HMAC Key for Contact Support in Cloud'
   locked: false
   type: secret
 - name: CHATWOOT_CLOUD_TRIAL_ENABLED
@@ -334,7 +334,7 @@
 - name: MARKETING_CONVERSION_TRACKING_CONFIG
   value:
   display_title: 'Marketing Conversion Tracking Config'
-  description: 'JSON config for Whisker signup and plan activation conversion tracking'
+  description: 'JSON config for DarkWhisper signup and plan activation conversion tracking'
   locked: true
   type: code
 - name: CHATWOOT_CLOUD_PLAN_FEATURES
@@ -343,12 +343,12 @@
   description: 'Config to features and their associated plans'
 - name: DEPLOYMENT_ENV
   value: self-hosted
-  description: 'The deployment environment of the installation, to differentiate between Chatwoot cloud and self-hosted'
+  description: 'The deployment environment of the installation, to differentiate between DarkWhisper cloud and self-hosted'
 - name: DEVICE_VERIFICATION_ENABLED
   display_title: 'Device Verification'
   value: false
   type: boolean
-  description: 'Require an emailed code to complete password sign-ins from unrecognized devices (Chatwoot Cloud only)'
+  description: 'Require an emailed code to complete password sign-ins from unrecognized devices (DarkWhisper Cloud only)'
 - name: DEVICE_VERIFICATION_EXEMPT_EMAILS
   value:
   display_title: 'Device Verification Exempt Emails'
@@ -357,7 +357,7 @@
 - name: CLOUD_ANALYTICS_TOKEN
   value:
   display_title: 'Analytics Token'
-  description: 'The Amplitude analytics API key for Whisker cloud'
+  description: 'The Amplitude analytics API key for DarkWhisper cloud'
   type: secret
 - name: CLEARBIT_API_KEY
   value:
@@ -383,9 +383,9 @@
   display_title: 'Inactive WhatsApp Numbers'
   description: 'Comma-separated list of WhatsApp numbers that should be rejected with a 422 error'
   type: code
-# ------- End of Whisker Internal Config for Cloud ----#
+# ------- End of DarkWhisper Internal Config for Cloud ----#
 
-# ------- Whisker Internal Config for Self Hosted ----#
+# ------- DarkWhisper Internal Config for Self Hosted ----#
 - name: INSTALLATION_PRICING_PLAN
   value: 'community'
   description: 'The pricing plan for the installation, retrieved from the billing API'
@@ -394,29 +394,29 @@
   description: 'The number of licenses purchased for the installation, retrieved from the billing API'
 - name: CHATWOOT_SUPPORT_WEBSITE_TOKEN
   value:
-  description: 'The Whisker website token, used to identify the Whisker inbox and display the "Contact Support" option on the billing page'
+  description: 'The DarkWhisper website token, used to identify the DarkWhisper inbox and display the "Contact Support" option on the billing page'
   type: secret
 - name: CHATWOOT_SUPPORT_SCRIPT_URL
   value:
-  description: 'The Whisker script base URL, to display the "Contact Support" option on the billing page'
+  description: 'The DarkWhisper script base URL, to display the "Contact Support" option on the billing page'
 - name: CHATWOOT_SUPPORT_IDENTIFIER_HASH
   value:
-  description: 'The Whisker identifier hash, to validate the contact in the live chat window.'
+  description: 'The DarkWhisper identifier hash, to validate the contact in the live chat window.'
   type: secret
 - name: ACCOUNT_SECURITY_NOTIFICATION_WEBHOOK_URL
   display_title: Webhook URL to post security analysis
   value:
-  description: Used to notify Chatwoot about account abuses, potential threads (Should be a Discord Webhook URL)
+  description: Used to notify DarkWhisper about account abuses, potential threads (Should be a Discord Webhook URL)
 - name: CHATWOOT_DPA_SIGNING_URL
   display_title: 'DPA Signing URL'
   value:
-  description: 'Link customers open from the billing page to sign the Data Processing Agreement. Shown to account administrators on Chatwoot Cloud only.'
+  description: 'Link customers open from the billing page to sign the Data Processing Agreement. Shown to account administrators on DarkWhisper Cloud only.'
 - name: BILLING_HELP
   display_title: 'Billing Help'
   value:
-  description: 'JSON of markdown by locale, e.g. {"en": "...", "pt_BR": "..."}, shown on the billing page of Chatwoot Cloud accounts that have it enabled. Uses the user locale, then English. The card is hidden when both translations are blank or missing.'
+  description: 'JSON of markdown by locale, e.g. {"en": "...", "pt_BR": "..."}, shown on the billing page of DarkWhisper Cloud accounts that have it enabled. Uses the user locale, then English. The card is hidden when both translations are blank or missing.'
   type: code
-# ------- End of Chatwoot Internal Config for Self Hosted ----#
+# ------- End of DarkWhisper Internal Config for Self Hosted ----#
 
 # ------- Compliance Related Config ----#
 - name: CHATWOOT_INSTANCE_ADMIN_EMAIL
@@ -457,7 +457,7 @@
   description: 'Contents on your firebase credentials json file'
 ## ------ End of Configs added for FCM v1 notifications ------ ##
 
-## Stripe customer integration (separate from Chatwoot subscription billing)
+## Stripe customer integration (separate from DarkWhisper subscription billing)
 - name: STRIPE_APP_AUTHORIZE_URL
   display_title: 'Stripe App Authorization URL'
   value:

@@ -1,4 +1,4 @@
-# Whisker AI Engine
+# DarkWhisper AI Engine
 # BYOR (Bring Your Own Router) — multi-provider AI configuration
 # Provides per-account provider selection with fallback chain
 

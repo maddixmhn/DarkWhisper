@@ -53,7 +53,7 @@ fn main() {
 
             let _tray = TrayIconBuilder::new()
                 .menu(&menu)
-                .tooltip("Pawly — Whisker Pet")
+                .tooltip("Pawly — DarkWhisper Pet")
                 .on_menu_event(move |app, event| match event.id().as_ref() {
                     "quit" => {
                         app.exit(0);
@@ -92,7 +92,7 @@ fn main() {
             report_error,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Whisker Pet");
+        .expect("error while running DarkWhisper Pet");
 }
 
 async fn poll_notifications(app: &tauri::AppHandle) {
@@ -177,7 +177,7 @@ fn get_sound_enabled(state: tauri::State<AppState>) -> bool {
     *state.sound_enabled.lock().unwrap()
 }
 
-// [whisker] Report a client error to the Whisker backend for debugging
+// [whisker] Report a client error to the DarkWhisper backend for debugging
 #[tauri::command]
 async fn report_error(message: String, stack: Option<String>, state: tauri::State<'_, AppState>) {
     let url = state.api_url.lock().unwrap().clone();

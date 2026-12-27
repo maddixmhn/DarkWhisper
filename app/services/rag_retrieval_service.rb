@@ -29,7 +29,7 @@ class RagRetrievalService
   def generate_query_embedding
     EmbeddingService.new(query).generate
   rescue StandardError => e
-    Rails.logger.error("[WhiskerRAG] Query embedding failed: #{e.message}")
+    Rails.logger.error("[DarkWhisperRAG] Query embedding failed: #{e.message}")
     nil
   end
 end

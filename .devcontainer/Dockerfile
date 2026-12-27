@@ -2,7 +2,7 @@
 # It has the dependencies already installed so that codespace will boot up fast
 FROM ghcr.io/chatwoot/chatwoot_codespace:ruby-3.4.13
 
-# Do the set up required for Whisker app
+# Do the set up required for DarkWhisper app
 WORKDIR /workspace
 
 # Copy dependency files first for better caching

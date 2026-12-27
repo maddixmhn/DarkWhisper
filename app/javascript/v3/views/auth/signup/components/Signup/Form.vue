@@ -62,9 +62,9 @@ const globalConfig = computed(() => store.getters['globalConfig/get']);
 
 const termsLink = computed(() =>
   t('REGISTER.TERMS_ACCEPT')
-    .replace('https://www.whisker.app/terms', globalConfig.value.termsURL)
+    .replace('https://example.com/terms', globalConfig.value.termsURL)
     .replace(
-      'https://www.whisker.app/privacy-policy',
+      'https://example.com/privacy-policy',
       globalConfig.value.privacyURL
     )
 );

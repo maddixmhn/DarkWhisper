@@ -29,7 +29,7 @@ import conversationWorkflow from './conversationWorkflow/conversationWorkflow.ro
 import captain from './captain/captain.routes';
 import copilot from './copilot/copilot.routes';
 import data from './data/data.routes';
-import whiskerExtensions from './whisker/whisker.routes';
+import whiskerExtensions from './ghcr.io/maddixmhn/darkwhisper.routes';
 
 export default {
   routes: [

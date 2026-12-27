@@ -1,145 +1,83 @@
 <div align="center">
-  <img src="./public/brand-assets/logo.svg#gh-light-mode-only" alt="Whisker" width="420"/>
-  <img src="./public/brand-assets/logo_dark.svg#gh-dark-mode-only" alt="Whisker" width="420"/>
 
-  ### *Customer conversations with a soul.*
-  **«گفتگو با مشتری‌ها، با یک رفیق دیجیتال»**
+<img src="./public/brand-assets/logo.svg#gh-light-mode-only" alt="DarkWhisper" width="420"/>
+<img src="./public/brand-assets/logo_dark.svg#gh-dark-mode-only" alt="DarkWhisper" width="420"/>
 
-  [![License: MIT](https://img.shields.io/badge/License-MIT-1fe0b5.svg)](./LICENSE)
-  ![Version](https://img.shields.io/badge/version-1.0.0-1ba5ff)
-  ![Platform](https://img.shields.io/badge/self--hosted-privacy--first-ffc857)
+### Customer conversations nobody else can hear.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-f2b84b?style=flat-square&labelColor=0d0f14)](./LICENSE)
+[![Based on Chatwoot 4.21](https://img.shields.io/badge/based%20on-Chatwoot%204.21-f3ead7?style=flat-square&labelColor=0d0f14)](https://github.com/chatwoot/chatwoot)
+[![CI](https://img.shields.io/github/actions/workflow/status/maddixmhn/DarkWhisper/ci.yml?style=flat-square&labelColor=0d0f14&label=tests)](https://github.com/maddixmhn/DarkWhisper/actions)
+
+[Site](https://whisker-site.vercel.app) · [Quick start](#quick-start) · [Private mode](#private-mode) · [فارسی](#فارسی)
+
 </div>
 
----
+DarkWhisper is a support desk and CRM you run on your own server. Live chat, email, WhatsApp, Telegram, Instagram, Bale and more arrive in one inbox, and the dashboard your team works in can disappear from the public internet.
 
-# Whisker 🐾
-
-**Whisker** is a free, open-source customer conversation platform + CRM — forked from [Chatwoot](https://github.com/chatwoot/chatwoot), rebuilt with a pet-themed soul, deep RTL/Persian support, and an AI layer that connects to **any OpenAI-compatible router** (OpenRouter / LiteLLM / OmniRoute / NineRouter / Ollama / Groq / vLLM).
-
-Everything is unlimited and self-hosted. No per-seat pricing, no forced cloud calls, no locked AI.
-
-> Whisker یک پلتفرم گفتگوی مشتری متن‌باز و رایگان است؛ فورکی از Chatwoot با هویت جدید، پشتیبانی کامل فارسی و RTL، لایه هوش مصنوعی آزاد و ویجت تم‌محور با حالت مَسکات.
-
----
-
-## 💬 About / درباره ما
-
-We believe customer conversations deserve better than paywalled AI and locked features. Whisker started as a fork of Chatwoot `v4.17.0` with one mission: **take the best open-source support desk in the world and make it truly free, personal, and local-first** — with the polish of Goftino-style UX, native Persian/RTL experience, and BYOR (Bring Your Own Router) AI that never phones home.
+## Why another one
 
 | | |
 |---|---|
-| 🏠 | Self-hosted, privacy-first — `docker compose up` and you're done |
-| ♾️ | Unlimited operators, conversations, archives, history |
-| 🤖 | AI included free — connect any OpenAI-compatible endpoint |
-| 🐾 | Pet-themed widget & desktop mascot (*Pawly*) |
-| 🌍 | RTL-first: Persian, Arabic, English as first-class citizens |
+| **The dashboard is invisible** | In private mode, strangers get a 404 where the login page would be. Your team gets in through WireGuard. Customers notice nothing. |
+| **It does not phone home** | Chatwoot reports installs to its own hub. Here that is off, and a test keeps it off. |
+| **Your AI, your keys** | Any OpenAI-compatible endpoint: Ollama, vLLM, LiteLLM, OpenRouter. Answers can use your own help center. |
+| **CRM included** | Companies, contacts, notes, custom fields and segments. |
+| **Right-to-left is first class** | Persian and Arabic in the dashboard and the widget, with a proper typeface. |
+| **No paid tier** | No seat limits. Chatwoot's commercial `enterprise/` code is not in this repository, and CI fails if it ever appears. |
 
-*ما معتقدیم گفتگو با مشتری نباید گروگان پلن‌های پولی باشد. Whisker یعنی همه‌ی امکانات، رایگان و روی سرور خودت.*
-
----
-
-## ✨ Highlights / ویژگی‌ها
-
-### 💬 Omnichannel Support Desk
-Live chat, email, Facebook, Instagram, WhatsApp, Telegram, SMS, Line and more — all inboxes unified in one powerful dashboard.
-
-### 🧠 BYOR — Bring Your Own Router AI
-Connect **any OpenAI-compatible API**: OpenRouter, LiteLLM, OmniRoute, NineRouter, Ollama, Groq, vLLM… with per-account config, fallback chains and cost tracking. Your keys stay in your env — never in plaintext DB.
-
-### 📚 Native RAG with pgvector
-Feed your Help Center articles to your own AI agent. Grounded answers with citations, no external SaaS.
-
-### 🎨 Theme-driven Widget
-`theme.json` controls colors, icon, motion presets, sounds, position, RTL, department picker, multi-step pre-chat form and **pet-mode** — where the mascot itself is the chat bubble.
-
-### 🐾 Desktop Pet (*Pawly*)
-A floating Tauri-based mascot on the operator's desktop: hops and notifies on new conversations, click to open inbox.
-
-### 🔀 Conversation Flows
-Visual drag-and-drop flow builder to automate routing, conditions, AI replies, and actions — no code required.
-
-### 🗂️ Everything else you expect
-Teams, labels, automation rules, macros, canned responses, campaigns, reports & CSAT, help center portal, SLA, audit logs, SSO, platform APIs, webhooks, Slack integration…
-
----
-
-## 🚀 Quick start / نصب سریع
+## Quick start
 
 ```bash
-# dev stack
-docker compose -f docker-compose.yaml up -d postgres redis mailhog
-overmind start -f Procfile.dev
-# → dashboard: http://localhost:3000
-
-# production, single command
-docker compose -f docker-compose.production.yaml up
+git clone https://github.com/maddixmhn/DarkWhisper && cd DarkWhisper
+cp .env.example .env        # set SECRET_KEY_BASE, FRONTEND_URL and the passwords
+docker build -t ghcr.io/maddixmhn/darkwhisper:latest -f docker/Dockerfile .
+docker compose -f docker-compose.production.yaml run --rm rails bundle exec rails db:chatwoot_prepare
+docker compose -f docker-compose.production.yaml up -d
 ```
 
-### Requirements / پیش‌نیازها
-- Ruby 3.3+
-- Node.js 20+
-- PostgreSQL 14+
-- Redis 6+
-
-See [`docs/index.html`](./docs/index.html) for the full documentation.
-
----
-
-## 🌐 Website / وب‌سایت
-
-The official product website is live at **[whisker-site.vercel.app](https://whisker-site.vercel.app)** (deployed via Vercel).
-
-The source lives in [`landing/`](./landing) — a static single-page site. To deploy your own:
+## Private mode
 
 ```bash
-cd landing && npx vercel --prod
+PUBLIC_HOST=chat.example.com VPN_PEERS=alice,bob \
+docker compose -f docker-compose.production.yaml -f docker-compose.private.yaml up -d
+docker compose exec wireguard /app/show-peer alice    # QR code for the WireGuard app
 ```
 
----
+| Who | Sees |
+|---|---|
+| Anyone | The chat widget, help center, surveys and channel webhooks |
+| Your team, in the tunnel | Everything, at the same address |
+| Everyone else asking for `/app`, `/super_admin` or the API | `404` |
 
-## 🛣 Roadmap / نقشه راه
+CI proves this on every change with a real WireGuard client, including forged headers and path tricks. Two limits: the mobile app needs the tunnel too, and so do scripts that call the account API.
 
-| Phase | Scope | Status |
-|---|---|---|
-| P0 | Enterprise detox, rebrand, tokens, docs | ✅ done |
-| P1 | Dashboard reskin + RTL + fa i18n | ✅ done |
-| P2 | Widget revamp (themes, voice notes, dept picker) | ✅ done |
-| P3 | Goftino parity backend (Bale channel, worktime, ban rules, NPS…) | ✅ done |
-| P4 | AI layer (`whisker_ai` engine, RAG, copilot, widget auto-reply) | ✅ done |
-| P5 | Desktop pet (Tauri, tray, notifications, API polling) | ✅ done |
-| P6 | Flow builder, theme marketplace, docs site | ✅ done |
+Private mode protects the way to your dashboard. Messages are stored readable in your own database; this is not end-to-end encryption.
 
-See [`PLANNING.md`](./PLANNING.md) for the full plan.
+## What is not here
 
----
+SLA policies, audit logs, SAML sign-in and custom roles belong to Chatwoot's paid edition. We would rather write our own than pretend.
 
-## 🐾 Desktop Pet / مَسکات دسکتاپ
+## Coming from Whisker
 
-Pawly is a companion app for operators. Download the latest release for Windows / macOS / Linux from the [Releases](https://github.com/maddixmhn/Whisker/releases) page.
+DarkWhisper is the new name of Whisker. Your database, settings and widget code keep working; the old repository address redirects here.
 
----
+## Upstream and friends
 
-## 🌳 Branching / شاخه‌بندی
+Once a month a workflow compares us with Chatwoot and with [similar projects](./upstream/README.md), and proposes updates. A person merges them.
 
-git-flow, base branch `develop`. Stable releases are tagged from `master`.
-Upstream sync: monthly merge from `chatwoot/chatwoot` via the `upstream` remote.
+## فارسی
 
----
+<div dir="rtl">
 
-## 🔒 Security / امنیت
+دارک‌ویسپر میز پشتیبانی و CRM شماست، روی سرور خودتان. گفت‌وگوی سایت، ایمیل، واتساپ، تلگرام، اینستاگرام و بله در یک صندوق جمع می‌شوند.
 
-Please report vulnerabilities through [`SECURITY.md`](./SECURITY.md).
-
-## 📄 License / مجوز
-
-MIT — see [`LICENSE`](./LICENSE). This project is a fork of [Chatwoot](https://github.com/chatwoot/chatwoot); upstream copyright notice is preserved as required by the MIT license.
-
----
-
-<div align="center">
-
-*Whisker* © 2026, Whisker contributors · upstream © 2017–2026 Chatwoot Inc · MIT
-
-🐾 *Customer conversations with a soul.*
+در «حالت خصوصی»، داشبورد از اینترنت عمومی ناپدید می‌شود: غریبه‌ها به جای صفحهٔ ورود، ۴۰۴ می‌بینند و تیم شما از راه WireGuard وارد می‌شود. برای مشتری هیچ چیز عوض نمی‌شود.
 
 </div>
+
+## License
+
+MIT. A fork of [Chatwoot](https://github.com/chatwoot/chatwoot), © 2017–2026 Chatwoot Inc.; its notice is kept in [LICENSE](./LICENSE). DarkWhisper is not affiliated with Chatwoot. Security reports: [SECURITY.md](./SECURITY.md).
+
+Powered by Maddix

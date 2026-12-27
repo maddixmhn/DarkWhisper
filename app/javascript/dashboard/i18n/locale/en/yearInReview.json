@@ -83,8 +83,8 @@
       }
     },
     "SHARE_CARD": {
-      "LEAD": "{name}'s year on Chatwoot",
-      "LEAD_WITHOUT_NAME": "My year on Chatwoot",
+      "LEAD": "{name}'s year on DarkWhisper",
+      "LEAD_WITHOUT_NAME": "My year on DarkWhisper",
       "TAG": "{year} Wrapped",
       "THANKS": "Thanks for every reply.\nSee you in {nextYear}."
     },
@@ -94,13 +94,13 @@
       "DOWNLOAD": "Download image",
       "SHARE": "Share",
       "SHARE_TITLE": "My {year}, wrapped",
-      "SHARE_TEXT": "Check out my {year} Year in Review with Whisker!",
+      "SHARE_TEXT": "Check out my {year} Year in Review with DarkWhisper!",
       "FAILED": "We couldn't create the image. Try again.",
-      "BRANDING": "Made with Whisker"
+      "BRANDING": "Made with DarkWhisper"
     },
     "BANNER": {
       "TITLE": "Your {year}, wrapped",
-      "DESCRIPTION": "Your year on Chatwoot is ready.",
+      "DESCRIPTION": "Your year on DarkWhisper is ready.",
       "BUTTON": "Open my {year}",
       "DISMISS": "Dismiss"
     },

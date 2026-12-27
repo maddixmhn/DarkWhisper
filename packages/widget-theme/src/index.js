@@ -1,5 +1,5 @@
 // [whisker] Widget theme applier.
-// Reads a Whisker theme (inline object or URL to a theme.json) and applies it to
+// Reads a DarkWhisper theme (inline object or URL to a theme.json) and applies it to
 // the launcher bubble + iframe host page. Isolated: no upstream behavior changes.
 
 import { resolveIconMarkup } from './icons';

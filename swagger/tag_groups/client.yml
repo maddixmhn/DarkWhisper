@@ -1,16 +1,16 @@
 openapi: '3.1.0'
 info:
-  title: Whisker - Client API
-  description: Client API endpoints for Whisker
+  title: DarkWhisper - Client API
+  description: Client API endpoints for DarkWhisper
   version: 1.1.0
-  termsOfService: https://www.whisker.im/terms-of-service/
+  termsOfService: https://example.com/terms-of-service/
   contact:
-    email: info@whisker.im
+    email: info@example.com
   license:
     name: MIT License
     url: https://opensource.org/licenses/MIT
 servers:
-  - url: https://app.whisker.im/
+  - url: https://example.com/
 tags:
   - name: Contacts API
     description: APIs for managing contacts from client applications

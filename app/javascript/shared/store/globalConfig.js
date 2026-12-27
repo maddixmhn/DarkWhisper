@@ -72,9 +72,9 @@ export const getters = {
     $state.deploymentEnv === 'cloud' && $state.disableMetaInboxCreation,
   isMetaMessageSendingDisabled: $state =>
     $state.deploymentEnv === 'cloud' && $state.disableMetaMessageSending,
-  isACustomBrandedInstance: $state => $state.installationName !== 'Chatwoot',
-  isAChatwootInstance: $state => $state.installationName === 'Chatwoot',
-  isAWhiskerInstance: $state => $state.installationName === 'Whisker',
+  isACustomBrandedInstance: $state => $state.installationName !== 'DarkWhisper',
+  isAChatwootInstance: $state => $state.installationName === 'DarkWhisper',
+  isAWhiskerInstance: $state => $state.installationName === 'DarkWhisper',
 };
 
 export const actions = {};

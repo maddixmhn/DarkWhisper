@@ -16,7 +16,7 @@
     "UNVERIFIED_VISITOR": {
       "BADGE": "Unverified",
       "TITLE": "Unverified visitor",
-      "DESCRIPTION": "Your website did not send a verified identity for this chat, so Chatwoot cannot confirm who this visitor is.",
+      "DESCRIPTION": "Your website did not send a verified identity for this chat, so DarkWhisper cannot confirm who this visitor is.",
       "ADVICE": "Do not open links or log in from this chat. Confirm who the visitor is before you share account details."
     },
     "UNVERIFIED_LINK": {
@@ -398,7 +398,7 @@
     "SENT_BY": "Sent by:",
     "BOT": "Bot",
     "NATIVE_APP": "Native app",
-    "NATIVE_APP_ADVISORY": "This message was sent from the native app. Reply from Chatwoot to maintain the message window.",
+    "NATIVE_APP_ADVISORY": "This message was sent from the native app. Reply from DarkWhisper to maintain the message window.",
     "SEND_FAILED": "Couldn't send message! Try again",
     "TRY_AGAIN": "retry",
     "ASSIGNMENT": {

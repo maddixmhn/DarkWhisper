@@ -1,0 +1,10 @@
+. {
+	hosts {
+		172.30.7.3 {$PUBLIC_HOST}
+		fallthrough
+	}
+	forward . tls://1.1.1.1 tls://1.0.0.1 {
+		tls_servername cloudflare-dns.com
+	}
+	cache 300
+}

@@ -1,4 +1,4 @@
-# Releasing Whisker 🐾
+# Releasing DarkWhisper 🐾
 
 Automatic, best-practice SemVer release cycle. You write conventional commits;
 the pipeline versions, tags, signs and publishes.
@@ -12,7 +12,7 @@ develop ──(PR/merge)──> master ──> [Release workflow]
                                      ├─ creates annotated tag vX.Y.Z + release commit
                                      ├─ GitHub Release: notes + SHA256SUMS + GPG sig
                                      └─ docker images build via tag trigger
-                                        (whisker/whisker:X.Y.Z, :latest)
+                                        (ghcr.io/maddixmhn/darkwhisper:X.Y.Z, :latest)
 ```
 
 ### Version bump rules (Conventional Commits → SemVer)
@@ -36,7 +36,7 @@ develop ──(PR/merge)──> master ──> [Release workflow]
    `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` secrets. Defaults to `whisker`.
 2. **GPG release signing** (recommended):
    ```bash
-   gpg --full-generate-key                       # RSA 4096, name: Whisker Release
+   gpg --full-generate-key                       # RSA 4096, name: DarkWhisper Release
    gpg --armor --export-secret-keys <KEYID>      # paste into repo secret
    ```
    - Secret `RELEASE_GPG_PRIVATE_KEY` = armored private key

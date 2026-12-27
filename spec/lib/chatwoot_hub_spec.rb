@@ -1,6 +1,20 @@
 require 'rails_helper'
 
 describe ChatwootHub do
+  # Everything below describes the opt-in; the default is silence.
+  around { |example| with_modified_env(UPSTREAM_HUB_ENABLED: 'true') { example.run } }
+
+  it 'sends nothing unless the owner turns the hub on' do
+    with_modified_env UPSTREAM_HUB_ENABLED: nil do
+      allow(RestClient).to receive(:post)
+      described_class.sync_with_hub
+      described_class.register_instance('company', 'owner', 'owner@example.com')
+      described_class.emit_event('event', {})
+      described_class.send_push({})
+      expect(RestClient).not_to have_received(:post)
+    end
+  end
+
   describe '.base_url' do
     it 'uses the static hub url' do
       expect(described_class::DEFAULT_BASE_URL).to eq('https://hub.2.chatwoot.com')

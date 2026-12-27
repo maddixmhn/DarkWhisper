@@ -119,7 +119,7 @@
       <circle cx="68" cy="96" r="2" fill="white" opacity="0.4"/>
     </svg>
     <div id="notification-badge">0</div>
-    <div id="status-text">Pawly — Whisker Assistant</div>
+    <div id="status-text">Pawly — DarkWhisper Assistant</div>
   </div>
 
   <div class="context-menu" id="context-menu">
@@ -134,7 +134,7 @@
 
   <div id="settings-panel">
     <h3>Pawly Settings</h3>
-    <label>Whisker URL</label>
+    <label>DarkWhisper URL</label>
     <input id="setting-url" type="text" placeholder="http://localhost:3000" />
     <label>API Token</label>
     <input id="setting-token" type="password" placeholder="Your API token" />
@@ -240,7 +240,7 @@
     invoke('get_notification_count').then(setCount);
     invoke('get_sound_enabled').then(enabled => { soundOn = enabled; });
 
-    // Error reporting — sends client errors back to Whisker for debugging
+    // Error reporting — sends client errors back to DarkWhisper for debugging
     window.addEventListener('error', (e) => {
       invoke('report_error', {
         message: e.message || 'Unknown error',

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# [whisker] Whisker product namespace
+# [whisker] DarkWhisper product namespace
 # Provides product-level helpers without leaking upstream class names into app code.
-module Whisker
+module DarkWhisper
   def self.version
     Chatwoot.config[:version].presence || '1.0.0'
   rescue StandardError

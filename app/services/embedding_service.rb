@@ -24,7 +24,7 @@ class EmbeddingService
 
     call_embedding_api(config)
   rescue StandardError => e
-    Rails.logger.error("[WhiskerAI] Embedding generation failed: #{e.message}")
+    Rails.logger.error("[DarkWhisperAI] Embedding generation failed: #{e.message}")
     nil
   end
 

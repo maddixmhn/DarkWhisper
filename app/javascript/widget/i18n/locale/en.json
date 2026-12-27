@@ -57,7 +57,7 @@
   "BUBBLE": {
     "LABEL": "Chat with us"
   },
-  "POWERED_BY": "Powered by Whisker",
+  "POWERED_BY": "Powered by DarkWhisper",
   "EMAIL_PLACEHOLDER": "Please enter your email",
   "TRANSLATING": "Translating",
   "VIEW_ORIGINAL": "View original",
@@ -174,6 +174,6 @@
   "AI_ASSISTANT": {
     "INDICATOR": "AI Assistant",
     "TYPING": "AI is thinking...",
-    "POWERED_BY": "Powered by Whisker AI"
+    "POWERED_BY": "Powered by DarkWhisper AI"
   }
 }

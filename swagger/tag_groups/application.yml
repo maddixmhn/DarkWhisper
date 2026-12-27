@@ -1,16 +1,16 @@
 openapi: '3.1.0'
 info:
-  title: Whisker - Application API
-  description: Application API endpoints for Whisker
+  title: DarkWhisper - Application API
+  description: Application API endpoints for DarkWhisper
   version: 1.1.0
-  termsOfService: https://www.whisker.im/terms-of-service/
+  termsOfService: https://example.com/terms-of-service/
   contact:
-    email: info@whisker.im
+    email: info@example.com
   license:
     name: MIT License
     url: https://opensource.org/licenses/MIT
 servers:
-  - url: https://app.whisker.im/
+  - url: https://example.com/
 tags:
   - name: Account AgentBots
     description: Manage agent bots within accounts

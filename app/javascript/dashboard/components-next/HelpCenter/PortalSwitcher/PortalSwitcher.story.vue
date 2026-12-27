@@ -4,23 +4,23 @@ import PortalSwitcher from './PortalSwitcher.vue';
 const portals = [
   {
     id: 1,
-    name: 'Whisker Help Center',
+    name: 'DarkWhisper Help Center',
     articles: 67,
-    domain: 'whisker.help',
+    domain: 'example.com',
     slug: 'help-center',
   },
   {
     id: 2,
-    name: 'Whisker Handbook',
+    name: 'DarkWhisper Handbook',
     articles: 42,
-    domain: 'whisker.help',
+    domain: 'example.com',
     slug: 'handbook',
   },
   {
     id: 3,
     name: 'Developer Documentation',
     articles: 89,
-    domain: 'dev.whisker.app',
+    domain: 'example.com',
     slug: 'docs',
   },
 ];

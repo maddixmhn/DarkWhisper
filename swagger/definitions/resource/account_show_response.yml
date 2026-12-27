@@ -6,7 +6,7 @@ allOf:
         type:
           - string
           - 'null'
-        description: Latest version of Whisker available
+        description: Latest version of DarkWhisper available
         example: "3.0.0"
       subscribed_features:
         type: array

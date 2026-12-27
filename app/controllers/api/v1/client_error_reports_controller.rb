@@ -14,7 +14,7 @@ class Api::V1::ClientErrorReportsController < Api::BaseController
     report.account = find_account
     report.user_agent = request.user_agent
     report.environment = Rails.env.to_s
-    report.app_version = Whisker.version
+    report.app_version = DarkWhisper.version
 
     if report.save
       head :ok

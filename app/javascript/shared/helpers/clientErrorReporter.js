@@ -1,5 +1,5 @@
 // [whisker] Lightweight client error reporter
-// Captures uncaught errors and sends them to the Whisker backend for debugging.
+// Captures uncaught errors and sends them to the DarkWhisper backend for debugging.
 // Respects privacy: no PII, no secrets. Opt-out via window.__WHISKER_NO_REPORT__.
 
 const ENDPOINT = '/api/v1/client_errors';

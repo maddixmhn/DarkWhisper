@@ -1,8 +1,8 @@
 [package]
 name = "whisker-pet"
 version = "0.1.0"
-description = "Whisker Desktop Pet — Pawly"
-authors = ["Whisker"]
+description = "DarkWhisper Desktop Pet — Pawly"
+authors = ["DarkWhisper"]
 edition = "2021"
 
 [lib]

@@ -22,7 +22,7 @@ const props = defineProps({
   },
   codepenTitle: {
     type: String,
-    default: 'Whisker Codepen',
+    default: 'DarkWhisper Codepen',
   },
 });
 

@@ -1,4 +1,4 @@
-# Contributing to Whisker
+# Contributing to DarkWhisper
 
 Thanks for taking the time to contribute! :tada::+1:
 

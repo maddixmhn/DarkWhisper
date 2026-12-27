@@ -5,7 +5,7 @@
       <stop offset="1" stop-color="#1ba5ff"/>
     </linearGradient>
   </defs>
-  <!-- Whisker blob: rounded robot body + paw badge + whiskers -->
+  <!-- DarkWhisper blob: rounded robot body + paw badge + whiskers -->
   <path fill="url(#wsBody)" d="M60 12 C90 12 106 38 106 64 C106 92 88 106 60 106 C32 106 14 92 14 64 C14 38 30 12 60 12 Z"/>
   <!-- whiskers -->
   <g stroke="#e6f1ef" stroke-width="2.4" stroke-linecap="round" opacity="0.9">

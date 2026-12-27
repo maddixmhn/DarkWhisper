@@ -921,7 +921,7 @@
       "CONFIRM_BUTTON_LABEL": "Create",
       "NAME": {
         "LABEL": "Ime",
-        "PLACEHOLDER": "User Guide | Chatwoot",
+        "PLACEHOLDER": "User Guide | DarkWhisper",
         "MESSAGE": "Choose an name for your portal.",
         "ERROR": "Ime je obavezno"
       },
@@ -1073,7 +1073,7 @@
         "HEADER": "Integracije",
         "DESCRIPTION": "Povežite alate koji proširuju mogućnosti vašeg centra za pomoć.",
         "LIVE_CHAT": {
-          "TITLE": "Razgovor uživo uz Chatwoot",
+          "TITLE": "Razgovor uživo uz DarkWhisper",
           "DESCRIPTION": "Prikažite dodatak za razgovor uživo u centru za pomoć kako bi vam se posjetitelji mogli javiti dok čitaju.",
           "PLACEHOLDER": "Odaberi dodatak za razgovor uživo",
           "NONE_OPTION": "Bez dodatka"
