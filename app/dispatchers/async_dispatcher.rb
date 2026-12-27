@@ -13,6 +13,7 @@ class AsyncDispatcher < BaseDispatcher
       AiAutoReplyListener.instance,
       AutomationRuleListener.instance,
       CampaignListener.instance,
+      ConversationFlowListener.instance,
       CsatSurveyListener.instance,
       HookListener.instance,
       InstallationWebhookListener.instance,

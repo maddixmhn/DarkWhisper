@@ -10,7 +10,7 @@
 		reverse_proxy {$UPSTREAM}
 	}
 
-	@customers path /widget /widget/* /api/v1/widget/* /public/api/* /hc/* /survey/* /cable /webhooks/* /bot /bot/* /twilio/* /vite/* /packs/* /assets/* /brand-assets/* /audio/* /rails/active_storage/* /favicon* /apple-icon* /android-icon* /manifest.json /robots.txt /.well-known/*
+	@customers path /widget /widget/* /api/v1/widget/* /api/v1/client_errors /public/api/* /hc/* /survey/* /cable /webhooks/* /bot /bot/* /twilio/* /vite/* /packs/* /assets/* /brand-assets/* /audio/* /rails/active_storage/* /favicon* /apple-icon* /android-icon* /manifest.json /robots.txt /.well-known/*
 	handle @customers {
 		reverse_proxy {$UPSTREAM}
 	}

@@ -10,7 +10,7 @@ export function useBranding() {
    * Replaces our own or the upstream product name (any casing) in text with the installation name from
    * global config
    * @param {string} text - The text to process
-   * @returns {string} - Text with "Chatwoot" replaced by installation name
+   * @returns {string} - Text with the product name replaced by installation name
    */
   const replaceInstallationName = text => {
     if (!text) return text;

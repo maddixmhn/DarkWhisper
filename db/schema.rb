@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_15_000000) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -654,6 +654,15 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
     t.index ["identifier"], name: "index_channel_api_on_identifier", unique: true
   end
 
+  create_table "channel_bales", force: :cascade do |t|
+    t.string "bot_name"
+    t.integer "account_id", null: false
+    t.string "bot_token", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bot_token"], name: "index_channel_bales_on_bot_token", unique: true
+  end
+
   create_table "channel_email", force: :cascade do |t|
     t.integer "account_id", null: false
     t.string "email", null: false
@@ -824,6 +833,24 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
     t.index ["phone_number"], name: "index_channel_whatsapp_on_phone_number", unique: true
   end
 
+  create_table "client_error_reports", force: :cascade do |t|
+    t.bigint "account_id"
+    t.string "website_token", null: false
+    t.string "platform", null: false
+    t.string "app_version"
+    t.string "environment"
+    t.text "message", null: false
+    t.text "stack"
+    t.text "user_agent"
+    t.string "url"
+    t.jsonb "metadata", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_client_error_reports_on_account_id"
+    t.index ["created_at"], name: "index_client_error_reports_on_created_at"
+    t.index ["website_token"], name: "index_client_error_reports_on_website_token"
+  end
+
   create_table "companies", force: :cascade do |t|
     t.string "name", null: false
     t.string "domain"
@@ -897,6 +924,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
     t.index ["identifier", "account_id"], name: "uniq_identifier_per_account_contact", unique: true
     t.index ["name", "email", "phone_number", "identifier"], name: "index_contacts_on_name_email_phone_number_identifier", opclass: :gin_trgm_ops, using: :gin
     t.index ["phone_number", "account_id"], name: "index_contacts_on_phone_number_and_account_id"
+  end
+
+  create_table "conversation_flows", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.jsonb "flow_data", default: {}, null: false
+    t.boolean "enabled", default: false, null: false
+    t.integer "execution_count", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "enabled"], name: "index_conversation_flows_on_account_id_and_enabled"
+    t.index ["account_id"], name: "index_conversation_flows_on_account_id"
   end
 
   create_table "conversation_monitor_automation_deliveries", force: :cascade do |t|
@@ -1467,6 +1507,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
     t.integer "sender_name_type", default: 0, null: false
     t.string "business_name"
     t.jsonb "csat_config", default: {}, null: false
+    t.boolean "ai_auto_reply", default: false, null: false
     t.index ["account_id"], name: "index_inboxes_on_account_id"
     t.index ["channel_id", "channel_type"], name: "index_inboxes_on_channel_id_and_channel_type"
     t.index ["portal_id"], name: "index_inboxes_on_portal_id"
@@ -1494,6 +1535,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
     t.datetime "updated_at", null: false
     t.jsonb "settings", default: {}
     t.text "shopify_refresh_token"
+  end
+
+  create_table "knowledge_bases", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.text "content", null: false
+    t.string "category"
+    t.vector "embedding", limit: 1536
+    t.boolean "enabled", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "category"], name: "index_knowledge_bases_on_account_id_and_category"
+    t.index ["account_id"], name: "index_knowledge_bases_on_account_id"
   end
 
   create_table "labels", force: :cascade do |t|
@@ -1913,6 +1967,22 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
     t.index ["account_id", "url"], name: "index_webhooks_on_account_id_and_url", unique: true
   end
 
+  create_table "whisker_ai_providers", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "base_url", null: false
+    t.string "api_key"
+    t.jsonb "models", default: [], null: false
+    t.boolean "is_primary", default: false, null: false
+    t.integer "fallback_order", default: 0
+    t.decimal "monthly_cap", precision: 10, scale: 2
+    t.boolean "enabled", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "is_primary"], name: "index_whisker_ai_providers_on_account_id_and_is_primary", unique: true, where: "(is_primary = true)"
+    t.index ["account_id"], name: "index_whisker_ai_providers_on_account_id"
+  end
+
   create_table "working_hours", force: :cascade do |t|
     t.bigint "inbox_id"
     t.bigint "account_id"
@@ -1935,6 +2005,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_130124) do
   add_foreign_key "campaign_recipients", "campaigns", on_delete: :cascade
   add_foreign_key "campaign_recipients", "contacts", on_delete: :cascade
   add_foreign_key "campaign_recipients", "inboxes", on_delete: :cascade
+  add_foreign_key "client_error_reports", "accounts"
   add_foreign_key "conversation_monitor_daily_usages", "accounts", on_delete: :cascade
   add_foreign_key "conversation_monitor_evaluations", "accounts", on_delete: :cascade
   add_foreign_key "conversation_monitor_evaluations", "conversation_monitors", column: "monitor_id", on_delete: :cascade

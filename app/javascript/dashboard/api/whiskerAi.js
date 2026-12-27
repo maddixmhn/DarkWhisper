@@ -1,34 +1,30 @@
-import axios from 'axios';
+/* global axios */
+import ApiClient from './ApiClient';
 
-const getAccountScopedUrl = (accountId, path) =>
-  `/api/v1/accounts/${accountId}${path}`;
+class WhiskerAiApi extends ApiClient {
+  constructor() {
+    super('whisker_ai/providers', { accountScoped: true });
+  }
 
-export default {
-  getProviders(accountId) {
-    return axios.get(
-      getAccountScopedUrl(accountId, '/whisker_ai/providers')
-    );
-  },
-  createProvider(accountId, params) {
-    return axios.post(
-      getAccountScopedUrl(accountId, '/whisker_ai/providers'),
-      { provider: params }
-    );
-  },
-  updateProvider(accountId, id, params) {
-    return axios.put(
-      getAccountScopedUrl(accountId, `/whisker_ai/providers/${id}`),
-      { provider: params }
-    );
-  },
-  deleteProvider(accountId, id) {
-    return axios.delete(
-      getAccountScopedUrl(accountId, `/whisker_ai/providers/${id}`)
-    );
-  },
-  setPrimary(accountId, id) {
-    return axios.post(
-      getAccountScopedUrl(accountId, `/whisker_ai/providers/${id}/set_primary`)
-    );
-  },
-};
+  getProviders() {
+    return this.get();
+  }
+
+  createProvider(provider) {
+    return this.create({ provider });
+  }
+
+  updateProvider(id, provider) {
+    return this.update(id, { provider });
+  }
+
+  deleteProvider(id) {
+    return this.delete(id);
+  }
+
+  setPrimary(id) {
+    return axios.post(`${this.url}/${id}/set_primary`);
+  }
+}
+
+export default new WhiskerAiApi();

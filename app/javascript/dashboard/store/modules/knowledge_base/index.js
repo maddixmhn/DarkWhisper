@@ -1,4 +1,4 @@
-import KnowledgeBaseApi from '../../api/knowledgeBase';
+import KnowledgeBaseApi from '../../../api/knowledgeBase';
 
 const state = {
   entries: [],

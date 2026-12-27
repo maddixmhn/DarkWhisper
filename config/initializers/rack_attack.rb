@@ -448,6 +448,11 @@ class Rack::Attack
     "#{user_identifier}:#{match_data[:account_id]}" if user_identifier.present?
   end
 
+  ## Error reports from the widget need no login, so they stay few
+  throttle('api/v1/client_errors', limit: 20, period: 1.minute) do |req|
+    req.ip if req.path_without_extensions == '/api/v1/client_errors' && req.post?
+  end
+
   ## ----------------------------------------------- ##
 end
 

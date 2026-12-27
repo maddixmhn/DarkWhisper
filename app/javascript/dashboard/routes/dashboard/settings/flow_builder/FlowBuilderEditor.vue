@@ -103,7 +103,13 @@ export default {
         e => e.source === source && e.target === target
       );
       if (!exists) {
-        this.form.flow_data.edges.push({ source, target, label: '' });
+        // The first line out of a condition is "true", the second one "false".
+        const { edges, nodes } = this.form.flow_data;
+        const from = nodes.find(n => n.id === source);
+        const hasTrue = edges.some(e => e.source === source && e.label === 'true');
+        let label = '';
+        if (from?.type === 'condition') label = hasTrue ? 'false' : 'true';
+        edges.push({ source, target, label });
       }
     },
     onEdgeDelete({ source, target }) {

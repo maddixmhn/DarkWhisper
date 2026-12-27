@@ -3,10 +3,11 @@
 # [whisker] Conversation Flows API — CRUD for flow definitions
 class Api::V1::Accounts::ConversationFlowsController < Api::V1::Accounts::BaseController
   before_action :current_account
-  before_action :fetch_flow, only: [:show, :update, :destroy, :toggle]
+  before_action :check_admin_authorization?
+  before_action :fetch_flow, only: [:update, :destroy, :toggle]
 
   def index
-    @flows = current_account.conversation_flows.order(updated_at: :desc)
+    render json: current_account.conversation_flows.order(updated_at: :desc)
   end
 
   def create

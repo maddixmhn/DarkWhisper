@@ -1,4 +1,4 @@
-import ClientErrorReportsApi from '../../api/clientErrorReports';
+import ClientErrorReportsApi from '../../../api/clientErrorReports';
 
 const state = {
   reports: [],
@@ -14,7 +14,7 @@ export const actions = {
   fetch: async ({ commit }, page = 1) => {
     commit('setUIFlags', { isFetching: true });
     try {
-      const { data } = await ClientErrorReportsApi.getReports(page);
+      const { data } = await ClientErrorReportsApi.getReports({ page });
       return data;
     } finally {
       commit('setUIFlags', { isFetching: false });

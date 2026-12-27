@@ -1,142 +1,89 @@
-# frozen_string_literal: true
-
-# [whisker] Executes a conversation flow by traversing nodes and edges
+# [whisker] Walks through a flow, one step after the other
 class FlowExecutionService
+  MAX_STEPS = 50
+
   pattr_initialize [:flow!, :conversation!, { message: nil }]
 
   def perform
-    return unless flow.enabled?
+    return unless flow.enabled? && flow.trigger
 
-    nodes = flow.flow_data['nodes'] || []
-    edges = flow.flow_data['edges'] || []
-    return if nodes.empty?
-
-    start_node = nodes.find { |n| n['type'] == 'trigger' } || nodes.first
-    execute_node(start_node, nodes, edges)
+    Current.executed_by = flow
+    node = flow.trigger
+    MAX_STEPS.times do
+      node = next_node(node, run(node))
+      break unless node
+    end
+    flow.increment!(:execution_count) # rubocop:disable Rails/SkipsModelValidations
   ensure
-    flow.increment!(:execution_count)
+    Current.executed_by = nil
   end
 
   private
 
-  def execute_node(node, nodes, edges)
-    return unless node
-
-    result = process_node(node)
-
-    # Find next node based on result
-    outgoing = edges.select { |e| e['source'] == node['id'] }
-    next_edge = if result.nil?
-                  outgoing.first
-                else
-                  outgoing.find { |e| e['label'] == result.to_s } || outgoing.first
-                end
-
-    return unless next_edge
-
-    next_node = nodes.find { |n| n['id'] == next_edge['target'] }
-    execute_node(next_node, nodes, edges)
+  def next_node(node, result)
+    edges = flow.edges.select { |edge| edge['source'] == node['id'] }
+    edge = node['type'] == 'condition' ? edges.find { |item| item['label'] == result.to_s } : edges.first
+    flow.nodes.find { |item| item['id'] == edge['target'] } if edge
   end
 
-  def process_node(node)
+  def run(node)
+    data = node['data'] || {}
     case node['type']
-    when 'trigger'
-      process_trigger(node)
-    when 'condition'
-      process_condition(node)
-    when 'action'
-      process_action(node)
-    when 'ai_reply'
-      process_ai_reply(node)
-    when 'send_message'
-      process_send_message(node)
-    else
-      Rails.logger.warn("[FlowBuilder] Unknown node type: #{node['type']}")
+    when 'condition' then met?(data)
+    when 'action' then act(data)
+    when 'ai_reply' then reply_with_ai(data)
+    when 'send_message' then send_message(data['content'])
     end
   end
 
-  def process_trigger(node)
-    # Trigger nodes just start the flow, always pass
-    true
-  end
-
-  def process_condition(node)
-    data = node['data'] || {}
-    field = data['field']
-    operator = data['operator']
-    expected = data['value']
-    actual = resolve_field(field)
-
-    case operator
-    when 'equals' then actual.to_s == expected.to_s
-    when 'not_equals' then actual.to_s != expected.to_s
-    when 'contains' then actual.to_s.include?(expected.to_s)
+  def met?(data)
+    actual = field(data['field']).to_s
+    expected = data['value'].to_s
+    case data['operator']
+    when 'equals' then actual == expected
+    when 'not_equals' then actual != expected
+    when 'contains' then expected.present? && actual.downcase.include?(expected.downcase)
     when 'greater_than' then actual.to_f > expected.to_f
     when 'less_than' then actual.to_f < expected.to_f
     else false
     end
   end
 
-  def process_action(node)
-    data = node['data'] || {}
-    case data['action']
-    when 'assign_agent'
-      conversation.update!(assignee_id: data['agent_id'])
-    when 'set_status'
-      conversation.update!(status: data['status'])
-    when 'add_label'
-      conversation.add_label(data['label'])
-    when 'remove_label'
-      conversation.remove_label(data['label'])
-    when 'send_notification'
-      # Trigger notification
-    end
-    true
-  end
-
-  def process_ai_reply(node)
-    data = node['data'] || {}
-    prompt = data['prompt'] || ''
-
-    task = AiAutoReplyService::AiReplyTask.new(
-      account: conversation.account,
-      conversation: conversation
-    )
-    result = task.perform
-    return if result[:error]
-
-    Messenger::MessageBuilder.new(
-      conversation: conversation,
-      message_type: :outgoing,
-      content: result[:message],
-      private: false
-    ).perform
-    true
-  end
-
-  def process_send_message(node)
-    data = node['data'] || {}
-    content = data['content'] || ''
-    return if content.blank?
-
-    Messenger::MessageBuilder.new(
-      conversation: conversation,
-      message_type: :outgoing,
-      content: content,
-      private: false
-    ).perform
-    true
-  end
-
-  def resolve_field(field)
-    case field
+  def field(name)
+    case name
     when 'inbox_id' then conversation.inbox_id
     when 'status' then conversation.status
     when 'assignee_id' then conversation.assignee_id
     when 'contact_name' then conversation.contact&.name
     when 'contact_email' then conversation.contact&.email
     when 'message_content' then message&.content
-    else conversation.send(field) if conversation.respond_to?(field)
     end
+  end
+
+  def act(data)
+    case data['action']
+    when 'assign_agent'
+      agent = conversation.inbox.assignable_agents.find { |user| user.id == data['agent_id'].to_i }
+      conversation.update!(assignee: agent) if agent
+    when 'set_status'
+      conversation.update!(status: data['status']) if Conversation.statuses.key?(data['status'])
+    when 'add_label'
+      conversation.add_labels([data['label']]) if data['label'].present?
+    when 'remove_label'
+      conversation.update_labels(conversation.label_list - [data['label']])
+    end
+  end
+
+  def reply_with_ai(data)
+    question = message&.content || conversation.messages.incoming.last&.content
+    task = WhiskerAi::ReplyTask.new(account: conversation.account, conversation_display_id: conversation.display_id)
+    task.instructions = data['prompt']
+    task.rag_context = RagRetrievalService.new(query: question, account: conversation.account, limit: 3).retrieve_as_context
+    result = task.perform
+    send_message(result[:message]) unless result[:error]
+  end
+
+  def send_message(content)
+    Messages::MessageBuilder.new(nil, conversation, { content: content, private: false }).perform if content.present?
   end
 end

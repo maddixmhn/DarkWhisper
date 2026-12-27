@@ -33,13 +33,13 @@ describe('UnverifiedVisitorBadge', () => {
     await openBadge();
 
     expect(wrapper.text()).toContain('Acme Desk cannot confirm who');
-    expect(wrapper.text()).not.toContain('Chatwoot');
+    expect(wrapper.text()).not.toContain('DarkWhisper');
   });
 
-  it('keeps Chatwoot when no installation name is set', async () => {
+  it('keeps our name when no installation name is set', async () => {
     globalConfig.value = {};
     await openBadge();
 
-    expect(wrapper.text()).toContain('Chatwoot cannot confirm who');
+    expect(wrapper.text()).toContain('DarkWhisper cannot confirm who');
   });
 });

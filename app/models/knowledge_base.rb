@@ -1,27 +1,34 @@
-# frozen_string_literal: true
-
-# [whisker] RAG Knowledge Base — stores and retrieves context chunks
-# Uses pgvector for similarity search. Embeddings generated via BYOR providers.
+# [whisker] Knowledge the AI may answer from
 class KnowledgeBase < ApplicationRecord
   belongs_to :account
+  has_neighbors :embedding, normalize: true
 
   scope :enabled, -> { where(enabled: true) }
 
-  validates :name, presence: true
-  validates :content, presence: true
+  validates :name, :content, presence: true
 
-  before_save :generate_embedding, if: -> { content_changed? }
+  before_save :generate_embedding, if: :content_changed?
 
-  # Similarity search — returns top N most relevant chunks
-  def self.search(query_embedding, account:, limit: 5)
-    where(account: account, enabled: true)
-      .nearest_neighbors(:embedding, query_embedding, distance: 'cosine')
-      .limit(limit)
+  def self.search(vector, account:, limit: 5)
+    enabled.where(account: account).nearest_neighbors(:embedding, vector, distance: 'cosine').limit(limit)
+  end
+
+  def self.search_words(query, account:, limit: 5)
+    words = query.downcase.scan(/[[:alnum:]]{3,}/).uniq.first(12)
+    return [] if words.empty?
+
+    patterns = words.map { |word| "%#{sanitize_sql_like(word)}%" }
+    found = enabled.where(account: account).where('name ILIKE ANY (ARRAY[:p]) OR content ILIKE ANY (ARRAY[:p])', p: patterns).limit(200)
+    found.max_by(limit) { |entry| words.count { |word| "#{entry.name} #{entry.content}".downcase.include?(word) } }
+  end
+
+  def as_json(options = {})
+    super({ except: [:embedding] }.merge(options || {}))
   end
 
   private
 
   def generate_embedding
-    self.embedding = EmbeddingService.new(content).generate
+    self.embedding = EmbeddingService.new(text: content, account: account).generate
   end
 end

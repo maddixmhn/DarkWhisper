@@ -1,4 +1,4 @@
-import WhiskerAi from '../../api/whiskerAi';
+import WhiskerAi from '../../../api/whiskerAi';
 
 const state = {
   providers: [],

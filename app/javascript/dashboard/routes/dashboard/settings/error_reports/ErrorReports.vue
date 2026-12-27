@@ -28,7 +28,10 @@ export default {
     async fetchReports() {
       this.loading = true;
       try {
-        const { data } = await this.$store.dispatch('clientErrorReports/fetch', this.page);
+        const data = await this.$store.dispatch(
+          'clientErrorReports/fetch',
+          this.page
+        );
         this.reports = this.page === 1 ? data : [...this.reports, ...data];
         this.hasMore = data.length === 50;
       } catch (error) {

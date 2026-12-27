@@ -1,18 +1,8 @@
-# frozen_string_literal: true
-
-# [whisker] Listens for incoming messages and triggers AI auto-reply
-# when the inbox has ai_auto_reply enabled and no agents are available.
 class AiAutoReplyListener < BaseListener
-  include Singleton
-
   def message_created(event)
-    message, account = extract_message_and_account(event)
-    conversation = message.conversation
+    message, = extract_message_and_account(event)
+    return unless message.incoming? && message.inbox.ai_auto_reply?
 
-    AiAutoReplyService.new(
-      account: account,
-      conversation: conversation,
-      message: message
-    ).perform
+    AiAutoReplyJob.set(wait: 3.seconds).perform_later(message)
   end
 end

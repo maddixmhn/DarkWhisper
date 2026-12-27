@@ -31,7 +31,6 @@ export default {
         { value: 'set_status', label: 'Set Status' },
         { value: 'add_label', label: 'Add Label' },
         { value: 'remove_label', label: 'Remove Label' },
-        { value: 'send_notification', label: 'Send Notification' },
       ];
     },
     triggerEventOptions() {

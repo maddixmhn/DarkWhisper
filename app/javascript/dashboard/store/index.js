@@ -65,7 +65,6 @@ import captainCustomTools from './captain/customTools';
 import whiskerAi from './modules/whisker_ai';
 import knowledgeBase from './modules/knowledge_base';
 import conversationFlows from './modules/conversation_flows';
-import whiskerThemes from './modules/whisker_themes';
 import clientErrorReports from './modules/client_error_reports';
 
 const plugins = [];
@@ -137,7 +136,6 @@ export default createStore({
     whiskerAi,
     knowledgeBase,
     conversationFlows,
-    whiskerThemes,
     clientErrorReports,
   },
   plugins,

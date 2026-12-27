@@ -23,7 +23,7 @@ vi.mock('vue-i18n', () => ({
 vi.mock('shared/composables/useBranding', () => ({
   useBranding: () => ({
     replaceInstallationName: text =>
-      typeof text === 'string' ? text.replace(/chatwoot/gi, 'Acme Desk') : text,
+      typeof text === 'string' ? text.replace(/darkwhisper|chatwoot/gi, 'Acme Desk') : text,
   }),
 }));
 
@@ -179,7 +179,7 @@ describe('TwilioHealth', () => {
     });
 
     expect(wrapper.text()).toContain('Acme Desk');
-    expect(wrapper.text()).not.toContain('Chatwoot');
+    expect(wrapper.text()).not.toContain('DarkWhisper');
   });
 
   it('drops the stale verdict when a later refresh fails', () => {

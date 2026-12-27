@@ -50,8 +50,7 @@ class Captain::BaseTaskService
     return { error: I18n.t('captain.api_key_missing'), error_code: 401 } unless api_key_configured?
 
     byor = resolve_byor
-    model = byor[:model] if byor
-    model = resolved_model(model: model, feature: feature)
+    model = byor ? byor[:model] : resolved_model(model: model, feature: feature)
     instrumentation_params = build_instrumentation_params(model, messages, feature: feature)
     instrumentation_method = tools.any? ? :instrument_tool_session : :instrument_llm_call
 
@@ -92,8 +91,10 @@ class Captain::BaseTaskService
 
   def build_chat(context, model:, messages:, **request)
     tools = request.fetch(:tools, [])
-    options = Captain::ResponsesConfig.options(model: model, temperature: nil, feature: request[:feature])
-    chat = context.chat(model: model, **options.slice(:protocol))
+    options = resolve_byor ? {} : Captain::ResponsesConfig.options(model: model, temperature: nil, feature: request[:feature])
+    # An account's own server may run models that no public list knows.
+    own_model = resolve_byor ? { provider: :openai, assume_model_exists: true } : {}
+    chat = context.chat(model: model, **options.slice(:protocol), **own_model)
     chat.with_thinking(**options[:thinking]) if options[:thinking]
     system_msg = messages.find { |m| m[:role] == 'system' }
     chat.with_instructions(system_msg[:content]) if system_msg
@@ -228,9 +229,7 @@ class Captain::BaseTaskService
   end
 
   def resolve_byor_from_account
-    return nil unless account.whisker_ai_providers.exists?
-
-    WhiskerAi::ProviderResolver.new(account: account, feature: :default).resolve_with_fallback
+    WhiskerAi::ProviderResolver.new(account: account).chat
   end
 
   def prompt_from_file(file_name)

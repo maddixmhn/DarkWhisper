@@ -1008,12 +1008,6 @@ const menuItems = computed(() => {
           to: accountScopedRoute('flow_builder'),
         },
         {
-          name: 'Settings Theme Marketplace',
-          label: t('SIDEBAR.THEME_MARKETPLACE'),
-          icon: 'i-lucide-palette',
-          to: accountScopedRoute('theme_marketplace'),
-        },
-        {
           name: 'Settings Error Reports',
           label: t('SIDEBAR.ERROR_REPORTS'),
           icon: 'i-lucide-triangle-alert',

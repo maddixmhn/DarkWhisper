@@ -18,7 +18,7 @@
 # Indexes
 #
 #  index_whisker_ai_providers_on_account_id  (account_id)
-#  index_whisker_ai_providers_on_primary     (account_id, is_primary) WHERE is_primary = true
+#  index_whisker_ai_providers_on_account_id_and_is_primary  (account_id,is_primary) UNIQUE WHERE (is_primary = true)
 #
 
 class WhiskerAi::Provider < ApplicationRecord
@@ -34,21 +34,21 @@ class WhiskerAi::Provider < ApplicationRecord
   validate :at_most_one_primary_per_account, if: :is_primary?
 
   scope :enabled, -> { where(enabled: true) }
-  scope :ordered, -> { order(:fallback_order) }
-  scope :primary, -> { where(is_primary: true) }
+  scope :by_priority, -> { order(is_primary: :desc, fallback_order: :asc, id: :asc) }
 
   def api_base
-    "#{base_url.chomp('/')}/v1"
+    "#{base_url.chomp('/').delete_suffix('/v1')}/v1"
   end
 
-  def openai_compatible?
-    true # All BYOR providers are OpenAI-compatible by design
+  # The key goes in and never comes out again.
+  def as_json(options = {})
+    super({ except: [:api_key] }.merge(options || {})).merge('has_api_key' => api_key.present?)
   end
 
   private
 
   def at_most_one_primary_per_account
-    existing = account.whisker_ai_providers.primary.where.not(id: id)
+    existing = account.whisker_ai_providers.where(is_primary: true).where.not(id: id)
     errors.add(:is_primary, 'can only have one primary provider per account') if existing.exists?
   end
 end

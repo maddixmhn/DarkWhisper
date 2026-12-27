@@ -1,35 +1,28 @@
-# frozen_string_literal: true
-
-# [whisker] RAG Retrieval — finds relevant knowledge base chunks for a query
-# and formats them as context for the AI model.
+# Finds the knowledge base entries that fit a question: by meaning when embeddings work, by words otherwise.
 class RagRetrievalService
-  pattr_initialize [:query!, :account!, { limit: 5, threshold: 0.3 }]
+  MAX_DISTANCE = 0.65
+
+  pattr_initialize [:query!, :account!, { limit: 5 }]
 
   def retrieve
-    embedding = generate_query_embedding
-    return [] unless embedding
+    return [] if query.blank?
 
-    results = KnowledgeBase.search(embedding, account: account, limit: limit)
-    results.select { |r| r.respond_to?(:neighbor_distance) ? r.neighbor_distance <= threshold : true }
+    by_meaning.presence || KnowledgeBase.search_words(query, account: account, limit: limit)
   end
 
   def retrieve_as_context
-    chunks = retrieve
-    return '' if chunks.blank?
+    entries = retrieve
+    return '' if entries.blank?
 
-    context_parts = chunks.map do |chunk|
-      "[#{chunk.category || 'Knowledge'}] #{chunk.name}: #{chunk.content}"
-    end
-
-    "Relevant knowledge base context:\n#{context_parts.join("\n\n")}"
+    "Knowledge:\n#{entries.map { |entry| "## #{entry.name}\n#{entry.content.truncate(4000)}" }.join("\n\n")}"
   end
 
   private
 
-  def generate_query_embedding
-    EmbeddingService.new(query).generate
-  rescue StandardError => e
-    Rails.logger.error("[DarkWhisperRAG] Query embedding failed: #{e.message}")
-    nil
+  def by_meaning
+    vector = EmbeddingService.new(text: query, account: account).generate
+    return [] unless vector
+
+    KnowledgeBase.search(vector, account: account, limit: limit).select { |entry| entry.neighbor_distance <= MAX_DISTANCE }
   end
 end

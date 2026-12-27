@@ -1,75 +1,32 @@
-# frozen_string_literal: true
-
-# [whisker] Generates embeddings using BYOR providers or system OpenAI config.
-# Falls back to a simple hash-based embedding when no provider is available.
+# Turns text into a vector with the account's embedding model, or the installation's OpenAI key.
+# Returns nil when neither works; the knowledge base then searches by words.
 class EmbeddingService
-  EMBEDDING_MODEL = 'text-embedding-3-small'.freeze
-  EMBEDDING_DIMENSIONS = 1536
+  MODEL = 'text-embedding-3-small'.freeze
+  DIMENSIONS = 1536
 
-  pattr_initialize [:text!]
+  pattr_initialize [:text!, :account!]
 
   def generate
-    generate_via_byor || generate_fallback_embedding
+    config = WhiskerAi::ProviderResolver.new(account: account).embedding || system_config
+    return if config.nil? || text.blank?
+
+    response = HTTParty.post("#{config[:api_base]}/embeddings",
+                             headers: { 'Authorization' => "Bearer #{config[:api_key]}", 'Content-Type' => 'application/json' },
+                             body: { model: config[:model], input: text.truncate(8000) }.to_json, timeout: 10)
+    vector = response.parsed_response.dig('data', 0, 'embedding') if response.success?
+    vector if vector&.length == DIMENSIONS
+  rescue StandardError => e
+    Rails.logger.error("[EmbeddingService] #{e.class}: #{e.message}")
+    nil
   end
 
   private
 
-  def generate_via_byor
-    account = find_account
-    return nil unless account
+  def system_config
+    key = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_API_KEY')&.value
+    return if key.blank?
 
-    resolver = WhiskerAi::ProviderResolver.new(account: account, feature: :embedding)
-    config = resolver.resolve_with_fallback
-    return nil unless config
-
-    call_embedding_api(config)
-  rescue StandardError => e
-    Rails.logger.error("[DarkWhisperAI] Embedding generation failed: #{e.message}")
-    nil
-  end
-
-  def call_embedding_api(config)
-    client = Faraday.new(url: config[:api_base]) do |f|
-      f.request :json
-      f.response :json
-      f.adapter Faraday.default_adapter
-    end
-
-    response = client.post('/embeddings') do |req|
-      req.headers['Authorization'] = "Bearer #{config[:api_key]}"
-      req.headers['Content-Type'] = 'application/json'
-      req.body = {
-        model: config[:model] || EMBEDDING_MODEL,
-        input: text.truncate(8000)
-      }
-    end
-
-    return nil unless response.success?
-
-    response.body['data']&.first&.dig('embedding')
-  end
-
-  def find_account
-    # Context: called from KnowledgeBase#before_save which has account_id
-    Account.find_by(id: @account_id) if @account_id.present?
-  end
-
-  # Deterministic fallback: consistent hash-based vector when no API is available
-  # Not as good as real embeddings, but functional for self-hosted without API keys
-  def generate_fallback_embedding
-    hash = Digest::SHA256.hexdigest(text.downcase.strip)
-    vector = Array.new(EMBEDDING_DIMENSIONS, 0.0)
-
-    hash.scan(/../).each_with_index do |hex, i|
-      next if i >= EMBEDDING_DIMENSIONS
-
-      vector[i] = hex.to_i(16) / 255.0
-    end
-
-    # Normalize
-    magnitude = Math.sqrt(vector.sum { |v| v**2 })
-    return vector if magnitude.zero?
-
-    vector.map { |v| v / magnitude }
+    endpoint = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence || 'https://api.openai.com'
+    { api_key: key, api_base: "#{endpoint.chomp('/')}/v1", model: MODEL }
   end
 end

@@ -20,7 +20,6 @@ export default {
         api_key: '',
         models: '',
         is_primary: false,
-        monthly_cap: '',
       },
     };
   },
@@ -48,7 +47,6 @@ export default {
         api_key: '',
         models: '',
         is_primary: false,
-        monthly_cap: '',
       };
       this.editingProvider = null;
     },
@@ -60,10 +58,9 @@ export default {
       this.form = {
         name: provider.name,
         base_url: provider.base_url,
-        api_key: provider.api_key || '',
+        api_key: '',
         models: (provider.models || []).join(', '),
         is_primary: provider.is_primary,
-        monthly_cap: provider.monthly_cap || '',
       };
       this.editingProvider = provider;
       this.showAddForm = true;
@@ -75,9 +72,6 @@ export default {
           .split(',')
           .map(m => m.trim())
           .filter(Boolean),
-        monthly_cap: this.form.monthly_cap
-          ? parseFloat(this.form.monthly_cap)
-          : null,
       };
       try {
         if (this.editingProvider) {
@@ -216,7 +210,7 @@ export default {
                 v-model="form.api_key"
                 type="password"
                 class="w-full px-3 py-2 text-sm border rounded-lg border-n-slate-6 bg-n-background text-n-slate-12"
-                placeholder="sk-..."
+                :placeholder="editingProvider?.has_api_key ? '••••••••' : 'sk-...'"
               />
             </div>
             <div>
@@ -229,16 +223,6 @@ export default {
                 placeholder="gpt-4o-mini, gpt-4o"
               />
               <p class="text-xs text-n-slate-10 mt-1">{{ $t('AI_PROVIDERS.FORM.MODELS_HELP') }}</p>
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-n-slate-11 mb-1">{{ $t('AI_PROVIDERS.FORM.MONTHLY_CAP') }}</label>
-              <input
-                v-model="form.monthly_cap"
-                type="number"
-                step="0.01"
-                class="w-full px-3 py-2 text-sm border rounded-lg border-n-slate-6 bg-n-background text-n-slate-12"
-                placeholder="10.00"
-              />
             </div>
             <div class="flex items-center gap-2">
               <input
