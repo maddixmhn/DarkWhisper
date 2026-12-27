@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../.."
 export PUBLIC_HOST=desk.test SITE_ADDRESS=http://desk.test UPSTREAM=stub:80 VPN_PEERS=alice VPN_HOST=172.30.7.2 COMPOSE_PROJECT_NAME=private-test
 c() { docker compose -f docker-compose.private.yaml -f deployment/private/test.yaml "$@"; }
 trap 'c down -v --remove-orphans >/dev/null 2>&1' EXIT
-c up -d caddy dns wireguard stub
+c up -d caddy dns wireguard stub outsider
 for _ in $(seq 60); do c exec -T wireguard test -s /config/peer_alice/peer_alice.conf 2>/dev/null && break; sleep 1; done
 c up -d client; sleep 8
 fail=0

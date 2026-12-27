@@ -25,18 +25,18 @@ RSpec.describe 'Own AI provider and knowledge base' do
 
   it 'stays silent when a colleague is online, assigned, has answered, or AI replies are off' do
     provider
-    service = AiAutoReplyService.new(message: message)
+    reply = -> { AiAutoReplyService.new(message: Message.find(message.id)).perform }
     agent = create(:user, account: account)
     create(:inbox_member, inbox: inbox, user: agent)
 
     allow(OnlineStatusTracker).to receive(:get_available_users).and_return({ agent.id.to_s => 'online' })
-    service.perform
+    reply.call
     allow(OnlineStatusTracker).to receive(:get_available_users).and_return({})
     inbox.update!(ai_auto_reply: false)
-    service.perform
+    reply.call
     inbox.update!(ai_auto_reply: true)
     create(:message, account: account, inbox: inbox, conversation: conversation, message_type: :outgoing)
-    service.perform
+    reply.call
 
     expect(chat).not_to have_been_requested
   end
