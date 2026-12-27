@@ -10,6 +10,14 @@ services:
     image: lscr.io/linuxserver/wireguard:latest
     cap_add: [NET_ADMIN]
     sysctls: { net.ipv4.conf.all.src_valid_mark: 1 }
-    entrypoint: ['bash', '-c', 'sed "s/^AllowedIPs.*/AllowedIPs = 172.30.7.3\/32, 172.30.7.4\/32/" /keys/peer_alice/peer_alice.conf > /etc/wireguard/wg0.conf; wg-quick up wg0; sleep 600']
+    # The client's own file, limited to the two addresses behind the tunnel; name lookups go through it too.
+    entrypoint:
+      - bash
+      - -ec
+      - |
+        sed -e '/^DNS/d' -e 's#^AllowedIPs.*#AllowedIPs = 172.30.7.3/32, 172.30.7.4/32#' /keys/peer_alice/peer_alice.conf > /tmp/wg0.conf
+        wg-quick up /tmp/wg0.conf
+        echo 'nameserver 172.30.7.4' > /etc/resolv.conf
+        sleep 600
     volumes: ['wireguard_data:/keys:ro']
     networks: { private: { ipv4_address: 172.30.7.20 } }

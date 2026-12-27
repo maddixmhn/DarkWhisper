@@ -17,4 +17,5 @@ for p in /widget /api/v1/widget/config /webhooks/telegram/x /hc/help/en /cable; 
 for p in / /app /app/login /auth/sign_in /super_admin /monitoring/sidekiq /api/v1/accounts/1/conversations /platform/api/v1/users /api /installation/onboarding /widget/../app /widget/%2e%2e/app /widget%2F..%2Fapp /WIDGET/../super_admin //app; do check outsider "$p" 404 --path-as-is; done
 got=$(c exec -T outsider curl -s -m 8 -o /dev/null -w '%{http_code}' -H 'X-Forwarded-For: 172.30.7.2' http://desk.test/app); [ "$got" = 404 ] && echo "ok   forged address refused" || { echo "FAIL forged address got $got"; fail=1; }
 for p in /app /super_admin /widget; do check client "$p" 200; done
+[ $fail = 0 ] || c logs client wireguard dns | tail -60
 exit $fail
