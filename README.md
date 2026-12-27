@@ -9,7 +9,7 @@
 [![Based on Chatwoot 4.21](https://img.shields.io/badge/based%20on-Chatwoot%204.21-f3ead7?style=flat-square&labelColor=0d0f14)](https://github.com/chatwoot/chatwoot)
 [![CI](https://img.shields.io/github/actions/workflow/status/maddixmhn/DarkWhisper/ci.yml?style=flat-square&labelColor=0d0f14&label=tests)](https://github.com/maddixmhn/DarkWhisper/actions)
 
-[Site](https://whisker-site.vercel.app) · [Quick start](#quick-start) · [Private mode](#private-mode) · [فارسی](#فارسی)
+[Site](https://whisker-site.vercel.app) · [Quick start](#quick-start) · [Private mode](#private-mode) · [فارسی](README.fa.md)
 
 </div>
 
@@ -65,16 +65,6 @@ DarkWhisper is the new name of Whisker. Your database, settings and widget code 
 ## Upstream and friends
 
 Once a month a workflow compares us with Chatwoot and with [similar projects](./upstream/README.md), and proposes updates. A person merges them.
-
-## فارسی
-
-<div dir="rtl">
-
-دارک‌ویسپر میز پشتیبانی و CRM شماست، روی سرور خودتان. گفت‌وگوی سایت، ایمیل، واتساپ، تلگرام، اینستاگرام و بله در یک صندوق جمع می‌شوند.
-
-در «حالت خصوصی»، داشبورد از اینترنت عمومی ناپدید می‌شود: غریبه‌ها به جای صفحهٔ ورود، ۴۰۴ می‌بینند و تیم شما از راه WireGuard وارد می‌شود. برای مشتری هیچ چیز عوض نمی‌شود.
-
-</div>
 
 ## License
 
