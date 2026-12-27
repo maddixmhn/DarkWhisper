@@ -7,6 +7,37 @@
     "LEARN_MORE": "Learn more about audit logs",
     "SEARCH_404": "هیچ آیتمی با این مشخصات یافت نشد",
     "SIDEBAR_TXT": "<p><b>گزارش‌های حسابرسی</b> </p><p> گزارش‌های حسابرسی مسیرهایی برای رویدادها و اقدامات در یک سیستم Chatwoot هستند. </p>",
+    "COUNT": "{n} رویداد",
+    "FILTERS": {
+      "SEARCH_PLACEHOLDER": "جستجو با نام یا ایمیل",
+      "ALL_EVENTS": "همه رویدادها",
+      "DATE_RANGE": "بازه تاریخ",
+      "CLEAR_ALL": "پاک کردن فیلترها",
+      "EVENT_TYPE_GROUPS": {
+        "ACCESS": "دسترسی",
+        "AGENTS_TEAMS": "ایجنت‌ها و تیم‌ها",
+        "CONFIGURATION": "پیکربندی",
+        "CONVERSATIONS": "گفتگوها"
+      },
+      "EVENT_TYPES": {
+        "SIGN_IN_OUT": "ورود / خروج",
+        "AGENTS": "ایجنت‌ها",
+        "TEAMS": "تیم‌ها",
+        "TEAM_MEMBERS": "اعضای تیم",
+        "INBOX_MEMBERS": "همکاران صندوق ورودی",
+        "ACCOUNT": "تنظیمات حساب",
+        "INBOXES": "صندوق‌های ورودی",
+        "WEBHOOKS": "وبهوک‌ها",
+        "AUTOMATION_RULES": "قوانین اتوماسیون",
+        "MACROS": "ماکروها",
+        "CONVERSATION_DELETIONS": "حذف گفتگوها",
+        "MESSAGE_DELETIONS": "Message deletions"
+      },
+      "SORT": {
+        "NEWEST": "جدیدترین",
+        "OLDEST": "قدیمی‌ترین"
+      }
+    },
     "LIST": {
       "404": "هیچ گزارش حسابرسی در این حساب موجود نیست.",
       "TITLE": "مدیریت گزارش های حسابرسی",
@@ -14,7 +45,8 @@
       "TABLE_HEADER": {
         "ACTIVITY": "کاربر",
         "TIME": "اقدام",
-        "IP_ADDRESS": "آدرس آی‌پی"
+        "IP_ADDRESS": "آدرس آی‌پی",
+        "LOCATION": "مکان"
       }
     },
     "API": {
@@ -73,35 +105,8 @@
     "CONVERSATION": {
       "DELETE": "{agentName} deleted conversation #{id}"
     },
-    "COUNT": "{n} رویداد",
-    "FILTERS": {
-      "SEARCH_PLACEHOLDER": "جستجو با نام یا ایمیل",
-      "ALL_EVENTS": "همه رویدادها",
-      "DATE_RANGE": "بازه تاریخ",
-      "CLEAR_ALL": "پاک کردن فیلترها",
-      "EVENT_TYPE_GROUPS": {
-        "ACCESS": "دسترسی",
-        "AGENTS_TEAMS": "ایجنت‌ها و تیم‌ها",
-        "CONFIGURATION": "پیکربندی",
-        "CONVERSATIONS": "گفتگوها"
-      },
-      "EVENT_TYPES": {
-        "SIGN_IN_OUT": "ورود / خروج",
-        "AGENTS": "ایجنت‌ها",
-        "TEAMS": "تیم‌ها",
-        "TEAM_MEMBERS": "اعضای تیم",
-        "INBOX_MEMBERS": "همکاران صندوق ورودی",
-        "ACCOUNT": "تنظیمات حساب",
-        "INBOXES": "صندوق‌های ورودی",
-        "WEBHOOKS": "وبهوک‌ها",
-        "AUTOMATION_RULES": "قوانین اتوماسیون",
-        "MACROS": "ماکروها",
-        "CONVERSATION_DELETIONS": "حذف گفتگوها"
-      },
-      "SORT": {
-        "NEWEST": "جدیدترین",
-        "OLDEST": "قدیمی‌ترین"
-      }
+    "MESSAGE": {
+      "DELETE": "{agentName} deleted a message in conversation #{conversationId}"
     }
   }
 }

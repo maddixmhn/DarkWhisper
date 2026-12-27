@@ -3,8 +3,11 @@
     "TITLE": "Templates",
     "DESCRIPTION": "View the message templates synced from your WhatsApp inboxes. To create or edit a template, manage it with your provider.",
     "COUNT": "{n} template | {n} templates",
-    "KNOW_MORE": "اطلاعات بیشتر",
-    "NEW_TEMPLATE": "New template",
+    "LEARN_MORE": "Learn more about WhatsApp templates",
+    "SYNC_TEMPLATES": "همگام‌سازی قالب‌ها",
+    "SYNC_SUCCESS": "همگام‌سازی قالب برای همه صندوق‌های واتساپ آغاز شد. به‌روزرسانی ممکن است چند دقیقه زمان ببرد.",
+    "PARTIAL_SYNC_ERROR": "همگام‌سازی قالب برای برخی صندوق‌های واتساپ آغاز شد، اما برخی همگام نشدند.",
+    "SYNC_ERROR": "شروع همگام‌سازی قالب ممکن نشد. لطفاً دوباره تلاش کنید.",
     "SEARCH_PLACEHOLDER": "Search by content or name...",
     "MANAGE_IN_META": "Manage in Meta",
     "MANAGE_IN_TWILIO": "Manage in Twilio",
@@ -15,6 +18,9 @@
     "PARTIAL_FETCH_ERROR": "Some WhatsApp templates could not be loaded. Please try again.",
     "LAST_SYNC_ATTEMPT": "Last sync attempt on {date}",
     "MORE_INBOXES": "+{n}",
+    "STATUSES": {
+      "UNSUBMITTED": "برای تأیید واتساپ ارسال نشده"
+    },
     "FILTERS": {
       "ALL_INBOXES": "همه صندوق‌های‌ورودی",
       "ALL_LANGUAGES": "All languages",
@@ -41,15 +47,7 @@
       "TYPE": "Content type",
       "CATEGORY": "دسته‌بندی",
       "LANGUAGE": "زبان",
-      "INBOXES": "صندوق‌های ورودی",
-      "LAST_SYNC_ATTEMPT": "Last sync attempt"
-    },
-    "SYNC_TEMPLATES": "همگام‌سازی قالب‌ها",
-    "SYNC_SUCCESS": "همگام‌سازی قالب برای همه صندوق‌های واتساپ آغاز شد. به‌روزرسانی ممکن است چند دقیقه زمان ببرد.",
-    "PARTIAL_SYNC_ERROR": "همگام‌سازی قالب برای برخی صندوق‌های واتساپ آغاز شد، اما برخی همگام نشدند.",
-    "SYNC_ERROR": "شروع همگام‌سازی قالب ممکن نشد. لطفاً دوباره تلاش کنید.",
-    "STATUSES": {
-      "UNSUBMITTED": "برای تأیید واتساپ ارسال نشده"
+      "INBOXES": "صندوق‌های ورودی"
     }
   }
 }
