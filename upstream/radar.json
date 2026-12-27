@@ -1,0 +1,3 @@
+{ "skip": ["chatwoot/chatwoot"], "fields": {
+ "desk": { "title": "Live chat and help desks", "keep": 40, "queries": ["topic:live-chat", "topic:helpdesk", "customer support platform open source", "omnichannel inbox", "topic:customer-support"], "not": "awesome|course|tutorial|clone of|demo", "always": ["abhinavxd/libredesk", "chaskiq/chaskiq", "zammad/zammad"] },
+ "channels": { "title": "Channels and bots", "keep": 30, "queries": ["whatsapp api self hosted", "chatbot flow builder", "ai customer support agent", "topic:chatwoot", "telegram support bot"], "not": "awesome|course|tutorial|spam|bulk sender" } } }

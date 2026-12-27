@@ -6,6 +6,12 @@ class ChatwootHub
     DEFAULT_BASE_URL
   end
 
+  # DarkWhisper sends nothing to Chatwoot's servers unless the owner asks for it.
+  # Mobile push through Chatwoot's relay is the one feature that needs it.
+  def self.enabled?
+    ENV['UPSTREAM_HUB_ENABLED'] == 'true'
+  end
+
   def self.ping_url
     "#{base_url}/ping"
   end
@@ -82,9 +88,12 @@ class ChatwootHub
     model.last&.id || 0
   end
 
-  def self.sync_with_hub
+  def self.sync_with_hub(refresh_billing: false)
+    return unless enabled?
+
     begin
       info = instance_config
+      info[:refresh_billing] = true if refresh_billing
       info = info.merge(instance_metrics) unless ENV['DISABLE_TELEMETRY']
       response = RestClient.post(ping_url, info.to_json, { content_type: :json, accept: :json })
       parsed_response = JSON.parse(response)
@@ -97,6 +106,8 @@ class ChatwootHub
   end
 
   def self.register_instance(company_name, owner_name, owner_email)
+    return unless enabled?
+
     info = { company_name: company_name, owner_name: owner_name, owner_email: owner_email, subscribed_to_mailers: true }
     RestClient.post(registration_url, info.merge(instance_config).to_json, { content_type: :json, accept: :json })
   rescue *ExceptionList::REST_CLIENT_EXCEPTIONS => e
@@ -114,12 +125,14 @@ class ChatwootHub
   end
 
   def self.send_push_with_response(fcm_options)
+    return unless enabled?
+
     info = { fcm_options: fcm_options }
     RestClient.post(push_notification_url, info.merge(instance_config).to_json, { content_type: :json, accept: :json })
   end
 
   def self.emit_event(event_name, event_data)
-    return if ENV['DISABLE_TELEMETRY']
+    return if !enabled? || ENV['DISABLE_TELEMETRY']
 
     info = { event_name: event_name, event_data: event_data }
     RestClient.post(events_url, info.merge(instance_config).to_json, { content_type: :json, accept: :json })

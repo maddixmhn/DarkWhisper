@@ -1,0 +1,53 @@
+name: ci
+on: { pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  licence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Chatwoot's paid code must never be here
+        run: test ! -e enterprise && test ! -e spec/enterprise
+      - run: node --test upstream/tests/*.mjs
+  private-mode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo modprobe wireguard; deployment/private/test.sh
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm i --frozen-lockfile
+      - run: pnpm test
+      - run: NODE_OPTIONS=--max-old-space-size=6144 pnpm exec vite build && pnpm build:sdk
+        if: always()
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { node: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+      redis: { image: "redis:alpine", ports: ["6379:6379"] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ruby/setup-ruby@v1
+        with: { bundler-cache: true }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm i --frozen-lockfile; sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libvips42t64
+      - run: bundle exec rake db:create db:schema:load
+      - if: matrix.node == 0
+        run: RAILS_ENV=test bundle exec rails zeitwerk:check
+      - run: find spec -name '*_spec.rb' | sort | awk 'NR % 12 == ${{ matrix.node }}' | xargs bundle exec rspec --format progress

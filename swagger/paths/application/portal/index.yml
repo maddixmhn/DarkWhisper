@@ -6,6 +6,7 @@ parameters:
   - $ref: '#/components/parameters/account_id'
 description: Get details of portals in an Account
 security:
+  - userBearerAuth: []
   - userApiKey: []
 responses:
   '200':
@@ -18,9 +19,9 @@ responses:
           payload:
             - id: 4
               color: "#1F93FF"
-              custom_domain: "whisker.help"
+              custom_domain: "example.com"
               header_text: "Handbook"
-              homepage_link: "https://www.whisker.im"
+              homepage_link: "https://example.com"
               name: "Handbook"
               page_title: "Handbook"
               slug: "handbook"
@@ -35,11 +36,11 @@ responses:
                 id: 37
                 avatar_url: "https://example.com/avatar.png"
                 channel_id: 1
-                name: "Whisker"
+                name: "DarkWhisper"
                 channel_type: "Channel::WebWidget"
                 greeting_enabled: true
                 widget_color: "#1F93FF"
-                website_url: "whisker.im"
+                website_url: "example.com"
               logo:
                 id: 19399916
                 portal_id: 4

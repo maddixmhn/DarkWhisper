@@ -1,4 +1,4 @@
-import ConversationFlowsApi from '../../api/conversationFlows';
+import ConversationFlowsApi from '../../../api/conversationFlows';
 
 const state = {
   flows: [],

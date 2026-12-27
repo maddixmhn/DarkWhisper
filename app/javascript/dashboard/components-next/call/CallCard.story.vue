@@ -22,7 +22,7 @@ const richCallInfo = {
   countryFlag: '\u{1F1FA}\u{1F1F8}',
   hasLocation: true,
   avatar:
-    'https://app.whisker.app/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd3FodGc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--d218a325af0ef45061eefd352f8efb9ac84275e8/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCem9MWm05eWJXRjBTU0lKYW5CbFp3WTZCa1ZVT2hOeVpYTnBlbVZmZEc5ZlptbHNiRnNIYVFINk1BPT0iLCJleHAiOm51bGwsInB1ciI6InZhcmlhdGlvbiJ9fQ==--533c3ad7218e24c4b0e8f8959dc1953ce1d279b9/1707423736896.jpeg',
+    'https://example.com/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBd3FodGc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--d218a325af0ef45061eefd352f8efb9ac84275e8/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCem9MWm05eWJXRjBTU0lKYW5CbFp3WTZCa1ZVT2hOeVpYTnBlbVZmZEc5ZlptbHNiRnNIYVFINk1BPT0iLCJleHAiOm51bGwsInB1ciI6InZhcmlhdGlvbiJ9fQ==--533c3ad7218e24c4b0e8f8959dc1953ce1d279b9/1707423736896.jpeg',
 };
 
 // Falls back to inbox name when neither city nor country is on the contact.
@@ -131,6 +131,21 @@ const log =
       />
     </Variant>
 
+    <Variant title="Ongoing · WhatsApp with keypad">
+      <CallCard
+        :call="whatsappCall"
+        :call-info="richCallInfo"
+        :state="VOICE_CALL_DIRECTION.ONGOING"
+        duration="03:47"
+        show-mute
+        show-keypad
+        @end="log('end')"
+        @toggle-mute="log('toggleMute')"
+        @send-digit="log('sendDigit')"
+        @go-to-conversation="log('goToConversation')"
+      />
+    </Variant>
+
     <Variant title="Ongoing · Twilio (no mute control)">
       <CallCard
         :call="twilioCall"
@@ -138,6 +153,21 @@ const log =
         :state="VOICE_CALL_DIRECTION.ONGOING"
         duration="00:42"
         @end="log('end')"
+        @go-to-conversation="log('goToConversation')"
+      />
+    </Variant>
+
+    <Variant title="Ongoing · Twilio with keypad">
+      <CallCard
+        :call="twilioCall"
+        :call-info="richCallInfo"
+        :state="VOICE_CALL_DIRECTION.ONGOING"
+        duration="00:42"
+        show-mute
+        show-keypad
+        @end="log('end')"
+        @toggle-mute="log('toggleMute')"
+        @send-digit="log('sendDigit')"
         @go-to-conversation="log('goToConversation')"
       />
     </Variant>

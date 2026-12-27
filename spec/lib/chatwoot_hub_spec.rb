@@ -1,6 +1,20 @@
 require 'rails_helper'
 
 describe ChatwootHub do
+  # Everything below describes the opt-in; the default is silence.
+  around { |example| with_modified_env(UPSTREAM_HUB_ENABLED: 'true') { example.run } }
+
+  it 'sends nothing unless the owner turns the hub on' do
+    with_modified_env UPSTREAM_HUB_ENABLED: nil do
+      allow(RestClient).to receive(:post)
+      described_class.sync_with_hub
+      described_class.register_instance('company', 'owner', 'owner@example.com')
+      described_class.emit_event('event', {})
+      described_class.send_push({})
+      expect(RestClient).not_to have_received(:post)
+    end
+  end
+
   describe '.base_url' do
     it 'uses the static hub url' do
       expect(described_class::DEFAULT_BASE_URL).to eq('https://hub.2.chatwoot.com')
@@ -31,6 +45,13 @@ describe ChatwootHub do
         expect(RestClient).to have_received(:post).with(described_class.ping_url,
                                                         described_class.instance_config.to_json, { content_type: :json, accept: :json })
       end
+    end
+
+    it 'asks hub to refresh billing when requested' do
+      allow(RestClient).to receive(:post).and_return({ version: '1.1.1' }.to_json)
+      described_class.sync_with_hub(refresh_billing: true)
+      expect(RestClient).to have_received(:post).with(described_class.ping_url, described_class.instance_config
+        .merge(refresh_billing: true).merge(described_class.instance_metrics).to_json, { content_type: :json, accept: :json })
     end
 
     it 'returns nil when chatwoot hub is down' do

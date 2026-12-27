@@ -1,13 +1,18 @@
-import axios from 'axios';
+/* global axios */
+import ApiClient from './ApiClient';
 
-const getAccountScopedUrl = (accountId, path) =>
-  `/api/v1/accounts/${accountId}${path}`;
+class ClientErrorReportsApi extends ApiClient {
+  constructor() {
+    super('client_error_reports', { accountScoped: true });
+  }
 
-export default {
-  getReports(accountId, params = {}) {
-    return axios.get(getAccountScopedUrl(accountId, '/client_error_reports'), { params });
-  },
-  getReport(accountId, id) {
-    return axios.get(getAccountScopedUrl(accountId, `/client_error_reports/${id}`));
-  },
-};
+  getReports(params = {}) {
+    return axios.get(this.url, { params });
+  }
+
+  getReport(id) {
+    return this.show(id);
+  }
+}
+
+export default new ClientErrorReportsApi();

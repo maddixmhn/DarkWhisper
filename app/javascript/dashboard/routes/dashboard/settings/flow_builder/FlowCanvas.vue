@@ -160,6 +160,7 @@ export default {
       <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1">
         <path
           v-for="(edge, i) in edges"
+          :id="`flow-edge-${i}`"
           :key="`edge-${i}`"
           :d="edgePath(edge)"
           fill="none"
@@ -168,6 +169,16 @@ export default {
           class="pointer-events-auto cursor-pointer hover:stroke-n-ruby-11"
           @click="onDeleteEdge($event, edge)"
         />
+        <text
+          v-for="(edge, i) in edges"
+          :key="`label-${i}`"
+          dy="-6"
+          class="text-xs fill-n-slate-11"
+        >
+          <textPath :href="`#flow-edge-${i}`" startOffset="45%">
+            {{ edge.label }}
+          </textPath>
+        </text>
         <!-- Live connecting line -->
         <path
           v-if="connecting"

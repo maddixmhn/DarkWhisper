@@ -1,0 +1,58 @@
+# Private mode. Use it on top of the production file:
+#   PUBLIC_HOST=chat.example.com VPN_PEERS=alice,bob \
+#   docker compose -f docker-compose.production.yaml -f docker-compose.private.yaml up -d
+# Then show each person their own key:  docker compose exec wireguard /app/show-peer alice
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    ports: ['80:80', '443:443', '443:443/udp']
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-${PUBLIC_HOST:?Set PUBLIC_HOST}}
+      UPSTREAM: ${UPSTREAM:-rails:3000}
+      VPN_GATEWAY: 172.30.7.2
+    volumes:
+      - ./deployment/private/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks:
+      default: {}
+      private: { ipv4_address: 172.30.7.3 }
+
+  # Inside the tunnel the site's own name leads to Caddy's private address; other names resolve as usual.
+  dns:
+    image: coredns/coredns:1.12.1
+    restart: always
+    command: ['-conf', '/etc/coredns/Corefile']
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST}
+    volumes:
+      - ./deployment/private/Corefile:/etc/coredns/Corefile:ro
+    networks:
+      private: { ipv4_address: 172.30.7.4 }
+
+  wireguard:
+    image: lscr.io/linuxserver/wireguard:latest
+    restart: always
+    cap_add: [NET_ADMIN]
+    sysctls: { net.ipv4.conf.all.src_valid_mark: 1 }
+    ports: ['${VPN_PORT:-51820}:51820/udp']
+    environment:
+      SERVERURL: ${VPN_HOST:-${PUBLIC_HOST}}
+      SERVERPORT: ${VPN_PORT:-51820}
+      PEERS: ${VPN_PEERS:?Name the people who may connect, such as alice,bob}
+      PEERDNS: 172.30.7.4
+      INTERNAL_SUBNET: 10.77.0.0
+      ALLOWEDIPS: 172.30.7.0/24
+      LOG_CONFS: 'false'
+    volumes:
+      - wireguard_data:/config
+    networks:
+      private: { ipv4_address: 172.30.7.2 }
+
+volumes:
+  caddy_data:
+  wireguard_data:
+
+networks:
+  private:
+    ipam: { config: [{ subnet: 172.30.7.0/24 }] }

@@ -1,13 +1,17 @@
 {
   "REGISTER": {
     "TRY_WOOT": "Crea un account",
-    "GET_STARTED": "Inizia con Chatwoot",
+    "GET_STARTED": "Inizia con DarkWhisper",
     "TITLE": "Registrati",
     "TESTIMONIAL_HEADER": "Basta uno step per proseguire",
     "TESTIMONIAL_CONTENT": "Sei a un passo dal coinvolgere i tuoi clienti, fidelizzarli e trovarne di nuovi.",
     "TERMS_ACCEPT": "Creando un account, accetti <a href=\"https://www.chatwoot.com/terms\">Termini e Condizioni</a> e <a href=\"https://www.chatwoot.com/privacy-policy\">Privacy policy</a>",
     "OAUTH": {
       "GOOGLE_SIGNUP": "Registrati con Google"
+    },
+    "SHOPIFY": {
+      "TITLE": "Configura DarkWhisper per il tuo negozio Shopify",
+      "DESCRIPTION": "Crea il tuo account per proseguire verso i prezzi delle app Shopify e scegliere un piano."
     },
     "COMPANY_NAME": {
       "LABEL": "Nome azienda",

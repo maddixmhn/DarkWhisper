@@ -221,18 +221,18 @@ zh:
     activity:
       captain:
         resolved: '对话被系统标记为已解决, 原因是 %{user_name} 不活跃'
-        resolved_with_reason: 'Conversation was marked resolved by %{user_name} (%{reason})'
-        resolved_by_tool: 'Conversation was marked resolved by %{user_name}: %{reason}'
+        resolved_with_reason: '对话已由 %{user_name} 标记为已解决（%{reason}）'
+        resolved_by_tool: '对话已由 %{user_name} 标记为已解决：%{reason}'
         open: '对话被 %{user_name} 打开'
-        open_with_reason: 'Conversation was marked open by %{user_name} (%{reason})'
-        auto_opened_after_agent_reply: 'Conversation was marked open automatically after an agent reply'
+        open_with_reason: '对话已由 %{user_name} 标记为打开（%{reason}）'
+        auto_opened_after_agent_reply: '客服回复后，系统自动将对话标记为打开'
       agent_bot:
-        error_moved_to_open: 'Conversation was marked open by system due to an error with the agent bot.'
+        error_moved_to_open: '由于客服机器人发生错误，系统已将对话标记为打开。'
       status:
-        resolved: '对话被标记由 %{user_name} 解决'
-        contact_resolved: '对话被 %{contact_name} 重新打开'
+        resolved: '对话已由 %{user_name} 标记为已解决'
+        contact_resolved: '对话已由 %{contact_name} 解决'
         open: '对话被 %{user_name} 重新打开'
-        pending: '对话被标记由 %{user_name} 待处理'
+        pending: '对话已由 %{user_name} 标记为待处理'
         snoozed: '对话被 %{user_name} 暂停'
         auto_resolved_days: '对话被系统标记为已解决, 原因是 %{count} 天不活跃'
         auto_resolved_hours: '对话被系统标记为已解决, 原因是 %{count} 小时不活跃'
@@ -298,16 +298,16 @@ zh:
       description: '仪表板应用允许您创建和嵌入显示用户信息、订单或支付历史的应用程序，为您的客户支持代理提供更多上下文。'
     dyte:
       name: 'Dyte'
-      short_description: '直接从 Chatwoot 开始与客户的视频/语音通话。'
-      description: 'Dyte 是一个将音频和视频功能集成到您的应用程序中的产品。通过此集成，您的代理可以直接从 Chatwoot 开始与客户的视频/语音通话。'
+      short_description: '直接从 DarkWhisper 开始与客户的视频/语音通话。'
+      description: 'Dyte 是一个将音频和视频功能集成到您的应用程序中的产品。通过此集成，您的代理可以直接从 DarkWhisper 开始与客户的视频/语音通话。'
       meeting_name: '%{agent_name} 已开始会议'
     slack:
       name: 'Slack'
       short_description: '在 Slack 直接接收通知和回复对话。'
-      description: "将 Chatwoot 与 Slack 集成，以保持团队的同步。此集成允许您接收新对话的通知并直接在 Slack 界面中响应它们。"
+      description: "将 DarkWhisper 与 Slack 集成，以保持团队的同步。此集成允许您接收新对话的通知并直接在 Slack 界面中响应它们。"
     webhooks:
       name: 'Webhooks'
-      description: 'Webhook 事件提供有关 Chatwoot 帐户中活动的实时更新。您可以订阅您喜欢的事件，Chatwoot 将向您发送带有更新的 HTTP 回调。'
+      description: 'Webhook 事件提供有关 DarkWhisper 帐户中活动的实时更新。您可以订阅您喜欢的事件，DarkWhisper 将向您发送带有更新的 HTTP 回调。'
     dialogflow:
       name: 'Dialogflow'
       short_description: '构建聊天机器人来处理初步咨询，然后再转接给客服。'

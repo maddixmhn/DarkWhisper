@@ -9,7 +9,7 @@
 - API پنل همه زیر `/action/*` است (SPA با jQuery + navigo router + socket.io realtime).
 
 ## 2. Endpoints کشف‌شده (برای طراحی معادل، نه کپی)
-| گروه | endpoint ها | معادل Whisker |
+| گروه | endpoint ها | معادل DarkWhisper |
 |---|---|---|
 | auth | `a_signin`, `login_2factor`, `check_session`, `verify_tel` | Devise + 2FA موجود |
 | dashboard | `dashboard/{sid}`, `count_online_ops/{sid}`, `count_online_visitors/{sid}` | CW reporting |
@@ -49,7 +49,7 @@
 - API عمومی window.Goftino: `open/close/toggle/sendMessage/setUser/setUserId/reload/destroy`.
 - localStorage keys: `goftino`, `_autopm_{gid}`, `_startform_{gid}`, `_unread_{gid}`.
 - realtime با socket.io; صداها mp3 در `/static/assets/sound/s(n).mp3`.
-→ SDK ما همان DX را با postMessage/BroadcastChannel میسازد + API سازگار (`window.Whisker.open()` …).
+→ SDK ما همان DX را با postMessage/BroadcastChannel میسازد + API سازگار (`window.DarkWhisper.open()` …).
 
 ## 6. پلن‌ها (قیمت رسمی 1405)
 رایگان: ۲اپ/۱۰۰چت/۳۰روز · استارتاپ ۲۴۹هزار: ۴/۵۰۰/۱سال · حرفه‌ای ۵۴۹هزار: ۱۰/۲۰۰۰/۳سال + AI/API/SMS/توزیع · تجاری ۱.۱۹میلیون: ۱۰۰/۱۰٬۰۰۰.

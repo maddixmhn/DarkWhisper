@@ -1,0 +1,22 @@
+# Private mode: the public sees only what customers and channels need. Everything else exists only inside WireGuard.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	header -Server
+	header Strict-Transport-Security "max-age=31536000"
+
+	# Requests that arrive through the tunnel come from the WireGuard container's address.
+	@team remote_ip {$VPN_GATEWAY}
+	handle @team {
+		reverse_proxy {$UPSTREAM}
+	}
+
+	@customers path /widget /widget/* /api/v1/widget/* /api/v1/client_errors /public/api/* /hc/* /survey/* /cable /webhooks/* /bot /bot/* /twilio/* /vite/* /packs/* /assets/* /brand-assets/* /audio/* /rails/active_storage/* /favicon* /apple-icon* /android-icon* /manifest.json /robots.txt /.well-known/*
+	handle @customers {
+		reverse_proxy {$UPSTREAM}
+	}
+
+	# No login page, no hint that one exists.
+	handle {
+		respond 404
+	}
+}

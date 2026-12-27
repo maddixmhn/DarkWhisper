@@ -3,10 +3,11 @@
 # [whisker] Knowledge Base API — CRUD for RAG knowledge entries
 class Api::V1::Accounts::KnowledgeBasesController < Api::V1::Accounts::BaseController
   before_action :current_account
+  before_action :check_admin_authorization?
   before_action :fetch_entry, only: [:update, :destroy]
 
   def index
-    @entries = current_account.knowledge_bases.order(updated_at: :desc)
+    render json: current_account.knowledge_bases.order(updated_at: :desc)
   end
 
   def create
@@ -35,7 +36,7 @@ class Api::V1::Accounts::KnowledgeBasesController < Api::V1::Accounts::BaseContr
     results = RagRetrievalService.new(
       query: params[:q],
       account: current_account,
-      limit: (params[:limit] || 5).to_i
+      limit: (params[:limit] || 5).to_i.clamp(1, 20)
     ).retrieve
     render json: results.map { |r| { id: r.id, name: r.name, content: r.content, category: r.category } }
   end

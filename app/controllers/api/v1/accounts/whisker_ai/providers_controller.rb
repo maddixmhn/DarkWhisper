@@ -1,9 +1,10 @@
 class Api::V1::Accounts::WhiskerAi::ProvidersController < Api::V1::Accounts::BaseController
   before_action :current_account
+  before_action :check_admin_authorization?
   before_action :fetch_provider, only: [:update, :destroy]
 
   def index
-    @providers = current_account.whisker_ai_providers.order(:fallback_order)
+    render json: current_account.whisker_ai_providers.by_priority
   end
 
   def create
@@ -16,7 +17,8 @@ class Api::V1::Accounts::WhiskerAi::ProvidersController < Api::V1::Accounts::Bas
   end
 
   def update
-    if @provider.update(provider_params)
+    # An empty key field means: keep the stored key.
+    if @provider.update(provider_params.reject { |name, value| name == 'api_key' && value.blank? })
       render json: @provider, status: :ok
     else
       render json: { errors: @provider.errors.full_messages }, status: :unprocessable_entity
@@ -30,8 +32,10 @@ class Api::V1::Accounts::WhiskerAi::ProvidersController < Api::V1::Accounts::Bas
 
   def set_primary
     @provider = current_account.whisker_ai_providers.find(params[:id])
-    current_account.whisker_ai_providers.find_each { |p| p.update!(is_primary: false) if p.is_primary? }
-    @provider.update!(is_primary: true)
+    ActiveRecord::Base.transaction do
+      current_account.whisker_ai_providers.where(is_primary: true).where.not(id: @provider.id).find_each { |other| other.update!(is_primary: false) }
+      @provider.update!(is_primary: true)
+    end
     render json: @provider
   end
 
@@ -42,6 +46,6 @@ class Api::V1::Accounts::WhiskerAi::ProvidersController < Api::V1::Accounts::Bas
   end
 
   def provider_params
-    params.require(:provider).permit(:name, :base_url, :api_key, :is_primary, :fallback_order, :monthly_cap, :enabled, models: [])
+    params.require(:provider).permit(:name, :base_url, :api_key, :is_primary, :fallback_order, :enabled, models: [])
   end
 end

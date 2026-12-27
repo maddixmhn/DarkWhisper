@@ -4,10 +4,11 @@ operationId: update-portal-to-account
 summary: Update a portal
 description: Update a portal to account
 security:
+  - userBearerAuth: []
   - userApiKey: []
 parameters:
   - $ref: '#/components/parameters/account_id'
-  - $ref: '#/components/parameters/portal_id'
+  - $ref: '#/components/parameters/portal_slug'
 requestBody:
   required: true
   content:
@@ -31,17 +32,17 @@ responses:
                 - code: "en"
                   articles_count: 32
                   categories_count: 9
-            custom_domain: "whisker.help"
+            custom_domain: "example.com"
             header_text: "Handbook"
-            homepage_link: "https://www.whisker.im"
+            homepage_link: "https://example.com"
             name: "Handbook"
             slug: "handbook"
             page_title: "Handbook"
             account_id: 123
             inbox:
               id: 123
-              name: "Whisker"
-              website_url: "whisker.im"
+              name: "DarkWhisper"
+              website_url: "example.com"
               channel_type: "Channel::WebWidget"
               avatar_url: "https://example.com/avatar.png"
               widget_color: "#1F93FF"
@@ -57,7 +58,7 @@ responses:
               enable_email_collect: true
               csat_survey_enabled: true
               timezone: "America/Los_Angeles"
-              business_name: "Whisker"
+              business_name: "DarkWhisper"
               hmac_mandatory: true
             logo:
               id: 123

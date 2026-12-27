@@ -1,35 +1,30 @@
-import axios from 'axios';
+/* global axios */
+import ApiClient from './ApiClient';
 
-const getAccountScopedUrl = (accountId, path) =>
-  `/api/v1/accounts/${accountId}${path}`;
+class KnowledgeBaseApi extends ApiClient {
+  constructor() {
+    super('knowledge_bases', { accountScoped: true });
+  }
 
-export default {
-  getEntries(accountId) {
-    return axios.get(
-      getAccountScopedUrl(accountId, '/knowledge_bases')
-    );
-  },
-  createEntry(accountId, params) {
-    return axios.post(
-      getAccountScopedUrl(accountId, '/knowledge_bases'),
-      { knowledge_base: params }
-    );
-  },
-  updateEntry(accountId, id, params) {
-    return axios.put(
-      getAccountScopedUrl(accountId, `/knowledge_bases/${id}`),
-      { knowledge_base: params }
-    );
-  },
-  deleteEntry(accountId, id) {
-    return axios.delete(
-      getAccountScopedUrl(accountId, `/knowledge_bases/${id}`)
-    );
-  },
-  search(accountId, query, limit = 5) {
-    return axios.get(
-      getAccountScopedUrl(accountId, '/knowledge_bases/search'),
-      { params: { q: query, limit } }
-    );
-  },
-};
+  getEntries() {
+    return this.get();
+  }
+
+  createEntry(entry) {
+    return this.create({ knowledge_base: entry });
+  }
+
+  updateEntry(id, entry) {
+    return this.update(id, { knowledge_base: entry });
+  }
+
+  deleteEntry(id) {
+    return this.delete(id);
+  }
+
+  search(q, limit = 5) {
+    return axios.get(`${this.url}/search`, { params: { q, limit } });
+  }
+}
+
+export default new KnowledgeBaseApi();

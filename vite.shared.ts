@@ -14,11 +14,3 @@ export const aliases = {
   // [whisker] theme package for the widget
   widgetTheme: path.resolve('./packages/widget-theme'),
 };
-
-export const vueOptions = {
-  template: {
-    compilerOptions: {
-      isCustomElement: (tag: string) => ['ninja-keys'].includes(tag),
-    },
-  },
-};

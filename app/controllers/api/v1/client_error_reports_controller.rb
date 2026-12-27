@@ -1,42 +1,16 @@
-# frozen_string_literal: true
-
-# [whisker] Public client error ingestion endpoint
-# Widgets run on third-party sites; this accepts anonymous error reports
-# keyed by website_token so self-hosters can debug client issues.
-class Api::V1::ClientErrorReportsController < Api::BaseController
-  skip_before_action :authenticate_access_token!, only: [:create]
-  skip_before_action :authenticate_user!, only: [:create]
-  skip_before_action :validate_bot_access_token!, only: [:create]
-  skip_before_action :verify_authenticity_token, only: [:create]
+# [whisker] Widgets run on other people's sites and report their errors here, without a login.
+# Only the token of a real website inbox is accepted, and every field is cut to size.
+class Api::V1::ClientErrorReportsController < ActionController::API
+  LIMITS = { platform: 20, message: 1000, stack: 5000, url: 500 }.freeze
 
   def create
-    report = ClientErrorReport.new(report_params)
-    report.account = find_account
-    report.user_agent = request.user_agent
-    report.environment = Rails.env.to_s
-    report.app_version = Whisker.version
+    report = params.require(:client_error_report).permit(:website_token, *LIMITS.keys)
+    widget = Channel::WebWidget.find_by(website_token: report[:website_token]) if report[:website_token].present?
+    return head :not_found unless widget
 
-    if report.save
-      head :ok
-    else
-      render json: { errors: report.errors.full_messages }, status: :unprocessable_entity
-    end
-  end
-
-  private
-
-  def find_account
-    token = params[:website_token]
-    return nil if token.blank?
-
-    Channel::WebWidget.find_by!(website_token: token)&.account
-  rescue ActiveRecord::RecordNotFound
-    nil
-  end
-
-  def report_params
-    params.require(:client_error_report).permit(
-      :website_token, :platform, :message, :stack, :url, metadata: {}
-    )
+    fields = LIMITS.to_h { |name, size| [name, report[name].to_s.first(size)] }
+    saved = ClientErrorReport.create(fields.merge(account: widget.account, website_token: widget.website_token,
+                                                  user_agent: request.user_agent.to_s.first(500), app_version: DarkWhisper.version))
+    head(saved.persisted? ? :ok : :unprocessable_entity)
   end
 end

@@ -1,180 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Whisker — Customer conversations with a soul</title>
-  <meta name="description" content="Whisker is a free, open-source customer conversation platform + CRM. Self-hosted, privacy-first, RTL-ready, with BYOR AI that connects to any OpenAI-compatible router." />
-  <meta property="og:title" content="Whisker — Customer conversations with a soul" />
-  <meta property="og:description" content="Free & open-source live chat + CRM you fully own. Self-hosted, privacy-first, RTL-ready, BYOR AI included." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <style>
-    :root {
-      --bg: #0a1a20; --surface: #112730; --text: #e6f1ef; --muted: #9fb8b3;
-      --primary: #1fe0b5; --secondary: #1ba5ff; --accent: #ffc857;
-      --grad: linear-gradient(135deg, #1fe0b5, #1ba5ff);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    a { color: var(--primary); text-decoration: none; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; position: sticky; top: 0; backdrop-filter: blur(12px); background: rgba(10,26,32,.8); z-index: 50; }
-    .logo { font-weight: 800; font-size: 22px; letter-spacing: -0.5px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: flex; align-items: center; gap: 8px; }
-    nav .links a { color: var(--muted); margin-inline-start: 22px; font-size: 15px; }
-    nav .links a:hover { color: var(--text); }
-    header { padding: 80px 0 60px; text-align: center; position: relative; overflow: hidden; }
-    header::before { content: ''; position: absolute; inset: -40% -20% auto; height: 130%; background: radial-gradient(600px 300px at 50% 0%, rgba(31,224,181,.14), transparent 70%); pointer-events: none; }
-    .hero-blob { width: 130px; height: 130px; margin: 0 auto 24px; filter: drop-shadow(0 10px 30px rgba(31,224,181,.3)); animation: float 4s ease-in-out infinite; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    h1 { font-size: clamp(34px, 6vw, 58px); letter-spacing: -1.5px; line-height: 1.12; position: relative; }
-    h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .tagline { color: var(--muted); font-size: clamp(16px, 2.4vw, 20px); margin-top: 18px; max-width: 640px; margin-inline: auto; }
-    .cta-row { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 13px 28px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--grad); color: #06251f; box-shadow: 0 8px 30px rgba(31,224,181,.25); }
-    .btn-ghost { border: 1px solid #23444f; color: var(--text); }
-    .badges { margin-top: 26px; color: var(--muted); font-size: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
-    section { padding: 64px 0; }
-    h2 { font-size: clamp(24px, 3.6vw, 34px); letter-spacing: -0.5px; margin-bottom: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 34px; }
-    .card { background: var(--surface); border: 1px solid #17333e; border-radius: 18px; padding: 24px; transition: border-color .2s; }
-    .card:hover { border-color: var(--primary); }
-    .card .emoji { font-size: 26px; }
-    .card h3 { margin: 10px 0 8px; font-size: 17px; }
-    .card p { color: var(--muted); font-size: 14.5px; }
-    code.inline { background: #0a161c; padding: 3px 8px; border-radius: 7px; font-size: 13px; }
-    pre { background: #0a161c; border: 1px solid #17333e; border-radius: 14px; padding: 20px; overflow-x: auto; font-size: 13.5px; color: #b9d9d2; margin-top: 20px; }
-    .rtl { direction: rtl; }
-    .rtl h2, .rtl p { text-align: right; }
-    .fa { font-family: 'Vazirmatn', 'Inter', sans-serif; }
-    footer { border-top: 1px solid #17333e; padding: 34px 0; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .version-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(31,224,181,.12); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
-    @media (max-width: 640px) { nav .links a:not(:last-child) { display: none; } }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DarkWhisper: a support desk nobody else can see</title>
+<meta name="description" content="Open-source support desk and CRM for your own server. Customers see the chat. Strangers see a 404. Your team gets in through WireGuard.">
+<meta property="og:title" content="DarkWhisper"><meta property="og:description" content="Customer conversations nobody else can hear.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0d0f14;--paper:#f3ead7;--dim:#a59f92;--flame:#f2b84b;--line:#2b2d34;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:18px/1.6 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+[lang=fa] body{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 24px}
+nav{display:flex;align-items:center;gap:24px;padding:22px 0}nav svg{width:34px}nav b{font-size:20px;letter-spacing:-.02em;margin-inline-end:auto}nav a,nav button{font:inherit;font-size:16px;color:var(--dim);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:none}nav a:hover,nav button:hover{color:var(--paper)}
+:focus-visible{outline:2px solid var(--flame);outline-offset:4px;border-radius:2px}
+h1{font-weight:400;font-size:clamp(44px,8.4vw,112px);line-height:1.08;letter-spacing:-.03em;margin:9vh 0 28px;max-width:12ch}[lang=fa] h1{line-height:1.25;letter-spacing:0;font-weight:700;font-size:clamp(38px,6.6vw,84px)}
+.lead{font-size:clamp(19px,2vw,23px);max-width:46ch;color:var(--dim);margin:0 0 36px}
+.go{display:inline-block;background:var(--flame);color:#17120a;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:700}.go:hover{background:#ffce73}
+h2{font-weight:400;font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}[lang=fa] h2{letter-spacing:0;line-height:1.4;font-weight:700}
+section{padding:13vh 0 0}
+.door{position:relative;margin-top:36px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#08090c;touch-action:pan-y}
+.bar{display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);color:var(--dim);font:14px ui-monospace,Menlo,monospace;direction:ltr}.bar i{width:9px;height:9px;border-radius:9px;background:var(--flame)}
+.stage{position:relative;height:420px}.pane{position:absolute;inset:0;display:grid}
+.out{place-content:center;text-align:center;font:clamp(60px,14vw,150px)/1 ui-monospace,Menlo,monospace;color:#23252c;direction:ltr}
+.in{grid-template-columns:210px 1fr;background:#14161d;clip-path:circle(var(--r,120px) at var(--x,34%) var(--y,24%));font:15px/1.5 system-ui,sans-serif;direction:ltr;text-align:left}
+.in aside{border-right:1px solid var(--line);padding:20px;color:var(--dim)}.in aside b{display:block;color:var(--paper);margin-bottom:12px}.in aside span{display:block;padding:7px 0}
+.msgs{padding:22px;display:flex;flex-direction:column;gap:12px}.msgs p{margin:0;padding:11px 15px;border-radius:14px;max-width:34ch;background:#23262f}.msgs p.me{align-self:flex-end;background:var(--paper);color:var(--ink)}
+.halo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x,34%) var(--y,24%),rgba(242,184,75,.16),transparent calc(var(--r,120px)*1.5))}
+.hint{color:var(--dim);font-size:16px;margin:14px 0 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.hint button{font:inherit;color:var(--paper);background:none;border:1px solid var(--dim);border-radius:999px;padding:7px 18px;cursor:pointer}
+dl{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;margin:34px 0 0;border-top:1px solid var(--line)}dt,dd{margin:0;padding:20px 0;border-bottom:1px solid var(--line)}dt{font-size:21px}dd{color:var(--dim)}
+pre{direction:ltr;text-align:left;margin:28px 0 0;padding:22px;border:1px solid var(--line);border-radius:14px;overflow:auto;font:15px/1.8 ui-monospace,Menlo,monospace;background:#08090c}
+footer{margin-top:14vh;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--dim);font-size:15px;display:flex;gap:24px;flex-wrap:wrap}footer span{margin-inline-end:auto}
+@media(max-width:680px){nav a.hide{display:none}.in{grid-template-columns:1fr}.in aside{display:none}.stage{height:340px}dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:4px}h1{margin-top:6vh}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <nav>
-      <div class="logo">🐾 Whisker</div>
-      <div class="links">
-        <a href="#features">Features</a>
-        <a href="#download">Download</a>
-        <a href="#selfhost">Self-host</a>
-        <a href="#fa">فارسی</a>
-        <a href="https://github.com/maddixmhn/Whisker">GitHub ↗</a>
-      </div>
-    </nav>
-
-    <header>
-      <svg class="hero-blob" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#1fe0b5"/>
-            <stop offset="100%" style="stop-color:#1ba5ff"/>
-          </linearGradient>
-        </defs>
-        <ellipse cx="60" cy="65" rx="40" ry="38" fill="url(#bodyGrad)" />
-        <circle cx="45" cy="55" r="6" fill="white"/>
-        <circle cx="75" cy="55" r="6" fill="white"/>
-        <circle cx="46" cy="56" r="3" fill="#1e293b"/>
-        <circle cx="76" cy="56" r="3" fill="#1e293b"/>
-        <path d="M 50 70 Q 60 78 70 70" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <line x1="15" y1="58" x2="38" y2="62" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="15" y1="68" x2="38" y2="68" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="82" y1="62" x2="105" y2="58" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="82" y1="68" x2="105" y2="68" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
-        <ellipse cx="30" cy="32" rx="10" ry="12" fill="url(#bodyGrad)" transform="rotate(-15, 30, 32)"/>
-        <ellipse cx="90" cy="32" rx="10" ry="12" fill="url(#bodyGrad)" transform="rotate(15, 90, 32)"/>
-        <ellipse cx="30" cy="33" rx="6" ry="8" fill="#ffc857" transform="rotate(-15, 30, 33)"/>
-        <ellipse cx="90" cy="33" rx="6" ry="8" fill="#ffc857" transform="rotate(15, 90, 33)"/>
-        <circle cx="60" cy="95" r="8" fill="white" opacity="0.3"/>
-        <circle cx="55" cy="91" r="2.5" fill="white" opacity="0.4"/>
-        <circle cx="65" cy="91" r="2.5" fill="white" opacity="0.4"/>
-        <circle cx="52" cy="96" r="2" fill="white" opacity="0.4"/>
-        <circle cx="68" cy="96" r="2" fill="white" opacity="0.4"/>
-      </svg>
-      <div class="version-pill">🚀 v1.0.0 — Stable Release</div>
-      <h1>Customer conversations<br /><span>with a soul.</span></h1>
-      <p class="tagline">Free &amp; open-source live chat + CRM you fully own.<br />Self-hosted, privacy-first, RTL-ready — with AI you bring yourself.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/maddixmhn/Whisker">★ Star on GitHub</a>
-        <a class="btn btn-ghost" href="#selfhost">Deploy in one command</a>
-      </div>
-      <div class="badges">
-        <span>♾️ Unlimited operators</span>
-        <span>🔒 No forced cloud calls</span>
-        <span>🤖 BYOR AI included</span>
-        <span>🌍 Persian · Arabic · English</span>
-      </div>
-    </header>
-
-    <section id="features">
-      <h2>Everything the paid tools charge for — free.</h2>
-      <p class="tagline">Forked from Chatwoot v4.17 with a pet-themed soul and zero locked features.</p>
-      <div class="grid">
-        <div class="card"><div class="emoji">💬</div><h3>Omnichannel inbox</h3><p>Website chat, email, WhatsApp, Telegram, Facebook, Instagram, SMS — unified in one dashboard.</p></div>
-        <div class="card"><div class="emoji">🧠</div><h3>BYOR AI</h3><p>Connect any OpenAI-compatible router: OpenRouter, LiteLLM, OmniRoute, NineRouter, Ollama, Groq, vLLM. Your keys stay in your env.</p></div>
-        <div class="card"><div class="emoji">📚</div><h3>Native RAG</h3><p>Feed your help-center articles to your own AI agent via pgvector. Grounded answers, no external SaaS.</p></div>
-        <div class="card"><div class="emoji">🎨</div><h3>Theme-driven widget</h3><p>theme.json controls icon, colors, motion presets, sounds, position and pet-mode. 8 default mascots included.</p></div>
-        <div class="card"><div class="emoji">🐾</div><h3>Pawly the desktop pet</h3><p>A floating Tauri mascot that notifies operators on new conversations and opens the inbox in one click.</p></div>
-        <div class="card"><div class="emoji">🔀</div><h3>Conversation Flows</h3><p>Visual drag-and-drop builder to automate routing, conditions, AI replies and actions — no code required.</p></div>
-        <div class="card"><div class="emoji">🌍</div><h3>RTL first-class</h3><p>Persian and Arabic as citizens, not afterthoughts — Vazirmatn typography, full RTL dashboard and widget.</p></div>
-        <div class="card"><div class="emoji">🛡️</div><h3>Enterprise-grade</h3><p>SSO/SAML, roles, audit logs, webhooks, APIs, CSAT, SLAs — everything a support team needs.</p></div>
-      </div>
-    </section>
-
-    <section id="download">
-      <h2>Get Whisker</h2>
-      <p class="tagline">Pick your flavor — every release is checksummed and signed.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="emoji">🐳</div>
-          <h3>Docker</h3>
-          <p>The fastest path to production.</p>
-          <pre style="margin-top:12px;padding:14px;font-size:12.5px">docker compose -f docker-compose.production.yaml up</pre>
-        </div>
-        <div class="card">
-          <div class="emoji">📦</div>
-          <h3>Releases</h3>
-          <p>Signed source tarballs + SHA256SUMS for every version.</p>
-          <p style="margin-top:12px"><a href="https://github.com/maddixmhn/Whisker/releases/latest" class="btn btn-primary" style="padding:10px 18px;font-size:14px">Latest release ↗</a></p>
-        </div>
-        <div class="card">
-          <div class="emoji">🖥️</div>
-          <h3>Desktop Pet</h3>
-          <p>Pawly for Windows, macOS &amp; Linux.</p>
-          <p style="margin-top:12px"><a href="https://github.com/maddixmhn/Whisker/releases/latest" class="btn btn-primary" style="padding:10px 18px;font-size:14px">Download Pawly ↗</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="selfhost">
-      <h2>Your data. Your server. One command.</h2>
-      <pre>
-# production stack — rails + sidekiq + postgres(pgvector) + redis
-$ git clone https://github.com/maddixmhn/Whisker whisker
-$ cd whisker
-$ docker compose -f docker-compose.production.yaml up</pre>
-      <p class="tagline" style="margin-top:16px">No telemetry, no phone-home, no per-seat pricing. MIT licensed.</p>
-    </section>
-
-    <section id="fa" class="rtl fa">
-      <h2>گفتگو با مشتری‌ها، با یک رفیق دیجیتال 🐾</h2>
-      <p class="tagline">
-        ویسکر یک پلتفرم گفتگوی مشتری متن‌باز و رایگان است؛ فورکی از Chatwoot با هویت تازه.
-        فارسی و RTL درجه‌یک دارد، هوش مصنوعی‌اش آزاد است و همه‌چیز روی سرور خودت اجرا می‌شود.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/maddixmhn/Whisker">مشاهده در گیت‌هاب</a>
-      </div>
-    </section>
-
-    <footer>
-      <div>© 2026 Whisker contributors · upstream © Chatwoot Inc · MIT</div>
-      <div><a href="https://github.com/maddixmhn/Whisker">GitHub</a> · <a href="https://github.com/maddixmhn/Whisker/issues">Issues</a></div>
-    </footer>
-  </div>
-</body>
-</html>
+<div class="wrap">
+<nav><svg viewBox="0 0 120 120" aria-hidden="true"><path fill="#f3ead7" d="M60 14a46 46 0 1 0 24.6 84.9L104 106l-6.2-19.2A46 46 0 0 0 104.8 70 38 38 0 1 1 60 14Z"/><circle cx="83" cy="38" r="9" fill="#f2b84b"/></svg><b>DarkWhisper</b><a class="hide" href="#start" data-t="install">Install</a><a href="https://github.com/maddixmhn/DarkWhisper">GitHub</a><button id="lang" lang="fa">فارسی</button></nav>
+<header><h1 data-t="h1">A support desk nobody else can see.</h1><p class="lead" data-t="lead">Customers see a chat window. Strangers see a 404. Your team walks in through WireGuard. Open source, on your own server.</p><a class="go" href="https://github.com/maddixmhn/DarkWhisper" data-t="go">Get it on GitHub</a></header>
+<section><h2 data-t="door">Same address. Two answers.</h2>
+<div class="door" id="door"><div class="bar"><i></i>https://chat.example.com/app</div><div class="stage"><div class="pane out" aria-hidden="true">404</div>
+<div class="pane in" aria-hidden="true"><aside><b>Inbox</b><span>Website</span><span>WhatsApp</span><span>Telegram</span><span>Email</span></aside><div class="msgs"><p>Hi, is my order on its way?</p><p class="me">It left this morning. Here is the tracking link.</p><p>Perfect, thank you!</p></div></div><div class="halo"></div></div></div>
+<p class="hint"><span data-t="hint">Move the light to look inside.</span><button id="open" aria-pressed="false" data-t="open">Open the tunnel</button></p></section>
+<section><h2 data-t="have">What you get</h2><dl>
+<dt data-t="a1">One inbox</dt><dd data-t="a2">Website chat, email, WhatsApp, Telegram, Instagram, Messenger, SMS, Line and Bale.</dd>
+<dt data-t="b1">CRM</dt><dd data-t="b2">Companies, contacts, notes, custom fields and segments next to the conversation.</dd>
+<dt data-t="c1">Your own AI</dt><dd data-t="c2">Any OpenAI-compatible model, also one that runs on your machine. It answers from your help center.</dd>
+<dt data-t="d1">Silence</dt><dd data-t="d2">No reports to anybody's servers. A test in the code keeps it that way.</dd>
+<dt data-t="e1">No paid tier</dt><dd data-t="e2">MIT licence, no seat limits.</dd></dl></section>
+<section id="start"><h2 data-t="start">Turn off the lights</h2><pre tabindex="0">git clone https://github.com/maddixmhn/DarkWhisper && cd DarkWhisper
+PUBLIC_HOST=chat.example.com VPN_PEERS=alice,bob \
+docker compose -f docker-compose.production.yaml -f docker-compose.private.yaml up -d</pre><p class="hint"><a href="https://github.com/maddixmhn/DarkWhisper#quick-start" data-t="full">Full instructions</a></p></section>
+<footer><span data-t="foot">A fork of Chatwoot, MIT. Not affiliated with Chatwoot Inc.</span><span style="margin:0">Powered by Maddix</span></footer>
+</div>
+<script>
+const fa={install:'نصب',h1:'میز پشتیبانی‌ای که هیچ‌کس دیگر نمی‌بیند.',lead:'مشتری پنجرهٔ گفت‌وگو را می‌بیند. غریبه ۴۰۴ می‌بیند. تیم شما از راه WireGuard وارد می‌شود. متن‌باز و روی سرور خودتان.',go:'دریافت از گیت‌هاب',door:'یک نشانی، دو پاسخ.',hint:'نور را حرکت دهید و داخل را ببینید.',open:'باز کردن تونل',close:'بستن تونل',have:'چه دارید',a1:'یک صندوق',a2:'گفت‌وگوی سایت، ایمیل، واتساپ، تلگرام، اینستاگرام، مسنجر، پیامک، لاین و بله.',b1:'CRM',b2:'شرکت‌ها، مخاطبان، یادداشت‌ها، فیلدهای دلخواه و دسته‌ها، کنار خود گفت‌وگو.',c1:'هوش مصنوعی خودتان',c2:'هر مدل سازگار با OpenAI، حتی روی دستگاه خودتان. از مرکز راهنمای شما پاسخ می‌دهد.',d1:'سکوت',d2:'هیچ گزارشی به سرور کسی نمی‌رود. یک آزمون در کد مراقب آن است.',e1:'بدون نسخهٔ پولی',e2:'مجوز MIT، بدون محدودیت کاربر.',start:'چراغ‌ها را خاموش کنید',full:'راهنمای کامل',foot:'فورکی از Chatwoot با مجوز MIT. وابسته به شرکت Chatwoot نیست.'},en={close:'Close the tunnel'};
+const T=[...document.querySelectorAll('[data-t]')];T.forEach(e=>en[e.dataset.t]=e.textContent);
+const door=document.getElementById('door'),stage=door.querySelector('.stage'),btn=document.getElementById('open'),L=document.getElementById('lang');let lang='en',open=false;
+function label(){btn.textContent=(lang==='fa'?fa:en)[open?'close':'open'];btn.setAttribute('aria-pressed',open)}
+function set(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';T.forEach(e=>e.textContent=(l==='fa'?fa:en)[e.dataset.t]);L.textContent=l==='fa'?'English':'فارسی';L.lang=l==='fa'?'en':'fa';label();try{localStorage.lang=l}catch{}}
+L.onclick=()=>set(lang==='fa'?'en':'fa');try{if(localStorage.lang==='fa')set('fa')}catch{}
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();stage.style.setProperty('--x',e.clientX-r.left+'px');stage.style.setProperty('--y',e.clientY-r.top+'px')});
+let raf;btn.onclick=()=>{open=!open;label();cancelAnimationFrame(raf);const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,a=parseFloat(stage.style.getPropertyValue('--r'))||120,b=open?1400:120,t0=performance.now();(function f(t){const k=calm?1:Math.min(1,(t-t0)/650),e=1-(1-k)**3;stage.style.setProperty('--r',a+(b-a)*e+'px');if(k<1)raf=requestAnimationFrame(f)})(t0)};
+</script>
+</body></html>

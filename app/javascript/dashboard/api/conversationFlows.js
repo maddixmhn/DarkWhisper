@@ -1,34 +1,30 @@
-import axios from 'axios';
+/* global axios */
+import ApiClient from './ApiClient';
 
-const getAccountScopedUrl = (accountId, path) =>
-  `/api/v1/accounts/${accountId}${path}`;
+class ConversationFlowsApi extends ApiClient {
+  constructor() {
+    super('conversation_flows', { accountScoped: true });
+  }
 
-export default {
-  getFlows(accountId) {
-    return axios.get(
-      getAccountScopedUrl(accountId, '/conversation_flows')
-    );
-  },
-  createFlow(accountId, params) {
-    return axios.post(
-      getAccountScopedUrl(accountId, '/conversation_flows'),
-      { conversation_flow: params }
-    );
-  },
-  updateFlow(accountId, id, params) {
-    return axios.put(
-      getAccountScopedUrl(accountId, `/conversation_flows/${id}`),
-      { conversation_flow: params }
-    );
-  },
-  deleteFlow(accountId, id) {
-    return axios.delete(
-      getAccountScopedUrl(accountId, `/conversation_flows/${id}`)
-    );
-  },
-  toggleFlow(accountId, id) {
-    return axios.post(
-      getAccountScopedUrl(accountId, `/conversation_flows/${id}/toggle`)
-    );
-  },
-};
+  getFlows() {
+    return this.get();
+  }
+
+  createFlow(flow) {
+    return this.create({ conversation_flow: flow });
+  }
+
+  updateFlow(id, flow) {
+    return this.update(id, { conversation_flow: flow });
+  }
+
+  deleteFlow(id) {
+    return this.delete(id);
+  }
+
+  toggleFlow(id) {
+    return axios.post(`${this.url}/${id}/toggle`);
+  }
+}
+
+export default new ConversationFlowsApi();

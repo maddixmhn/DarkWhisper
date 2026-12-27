@@ -24,6 +24,14 @@ describe('useBranding', () => {
   });
 
   describe('replaceInstallationName', () => {
+    it('replaces our own product name too', () => {
+      mockGlobalConfig.value = { installationName: 'Acme' };
+      const { replaceInstallationName } = useBranding();
+      expect(replaceInstallationName('DarkWhisper and Chatwoot')).toBe(
+        'Acme and Acme'
+      );
+    });
+
     it('should replace "Chatwoot" with installation name when both text and installation name are provided', () => {
       const { replaceInstallationName } = useBranding();
       const result = replaceInstallationName('Welcome to Chatwoot');
