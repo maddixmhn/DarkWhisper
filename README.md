@@ -29,12 +29,10 @@ DarkWhisper is a support desk and CRM you run on your own server. Live chat, ema
 ## Quick start
 
 ```bash
-git clone https://github.com/maddixmhn/DarkWhisper && cd DarkWhisper
-cp .env.example .env        # set SECRET_KEY_BASE, FRONTEND_URL and the passwords
-docker build -t ghcr.io/maddixmhn/darkwhisper:latest -f docker/Dockerfile .
-docker compose -f docker-compose.production.yaml run --rm rails bundle exec rails db:chatwoot_prepare
-docker compose -f docker-compose.production.yaml up -d
+curl -fsSL https://raw.githubusercontent.com/maddixmhn/DarkWhisper/develop/deployment/install.sh | bash
 ```
+
+You need Docker with the compose plugin. The script makes the passwords, starts everything and prints the address. Run it again to update.
 
 ## Private mode
 
