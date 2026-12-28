@@ -51,7 +51,7 @@ main() {
   for _ in $(seq 90); do
     if curl -fs -o /dev/null -m 3 "http://127.0.0.1:$port/health"; then
       echo; echo "Ready. Open $(sed -n 's/^FRONTEND_URL=//p' .env) and create the first administrator."
-      grep -q private.yaml .env && echo "Each person's VPN key: cd $dir && docker compose exec wireguard /app/show-peer NAME"
+      ! grep -q '^COMPOSE_FILE=.*private' .env || echo "Each person's VPN key: cd $dir && docker compose exec wireguard /app/show-peer NAME"
       echo "Passwords are in $dir/.env. Keep a copy: without it the database cannot be read."
       return 0
     fi

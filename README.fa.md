@@ -24,7 +24,11 @@
 curl -fsSL https://raw.githubusercontent.com/maddixmhn/DarkWhisper/develop/deployment/install.sh | bash
 ```
 
+<div dir="rtl">
+
 فقط Docker با افزونهٔ compose لازم است. این فرمان رمزها را می‌سازد، همه چیز را راه می‌اندازد و نشانی را نشان می‌دهد. برای به‌روزرسانی، دوباره همان را اجرا کنید.
+
+</div>
 
 <div dir="rtl">
 
