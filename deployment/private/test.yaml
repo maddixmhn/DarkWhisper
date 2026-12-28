@@ -5,6 +5,8 @@ services:
     command: ['sleep', '600']
     depends_on: [caddy]
   caddy:
+    # The test talks to Caddy inside its own networks, so it needs no port of the machine.
+    ports: !reset []
     networks: { default: { aliases: [desk.test] } }
   client:
     image: lscr.io/linuxserver/wireguard:latest
