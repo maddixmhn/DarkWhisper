@@ -1,0 +1,67 @@
+name: release
+# A new version number in config/app.yml on develop builds the image, installs it like a customer would, and publishes it.
+# Pull requests that touch the image or the installer run the same test without publishing.
+on:
+  push: { branches: [develop], paths: [config/app.yml] }
+  pull_request: { paths: [docker/Dockerfile, docker-compose.production.yaml, deployment/install.sh, config/app.yml, .github/workflows/release.yml] }
+permissions: { contents: read }
+concurrency: { group: "release-${{ github.ref }}", cancel-in-progress: true }
+env: { IMAGE: ghcr.io/maddixmhn/darkwhisper }
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ arch: amd64, runner: ubuntu-24.04 }, { arch: arm64, runner: ubuntu-24.04-arm }] }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    permissions: { contents: read, packages: write }
+    outputs: { version: "${{ steps.v.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: v
+        run: |
+          echo "version=$(sed -n "s/^ *version: '\([0-9.]*\)'.*/\1/p" config/app.yml | head -1)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          load: true
+          tags: "${{ env.IMAGE }}:${{ steps.v.outputs.version }}"
+          labels: |
+            org.opencontainers.image.source=https://github.com/maddixmhn/DarkWhisper
+            org.opencontainers.image.version=${{ steps.v.outputs.version }}
+            org.opencontainers.image.licenses=MIT
+          cache-from: type=gha,scope=${{ matrix.arch }}
+          cache-to: type=gha,scope=${{ matrix.arch }},mode=max
+      - name: Install it like a customer
+        env: { DARKWHISPER_VERSION: "${{ steps.v.outputs.version }}", DARKWHISPER_SOURCE: "${{ github.workspace }}", DARKWHISPER_PULL: "0", DARKWHISPER_DIR: /tmp/desk }
+        run: |
+          bash deployment/install.sh
+          before=$(sha256sum /tmp/desk/.env)
+          code() { curl -s -o /tmp/page -w '%{http_code}' -L "http://127.0.0.1:3000$1"; }
+          [ "$(code /app/login)" = 200 ]; grep -qi darkwhisper /tmp/page
+          [ "$(code /installation/onboarding)" = 200 ]
+          bash deployment/install.sh; [ "$before" = "$(sha256sum /tmp/desk/.env)" ] && echo "a second run keeps the settings"
+          cd /tmp/desk; docker compose ps --format '{{.Service}} {{.State}}'; [ "$(docker compose ps --status running -q | wc -l)" = 4 ]
+      - if: failure()
+        run: cd /tmp/desk && docker compose logs --tail 60 rails sidekiq
+      - if: github.event_name == 'push'
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag "$IMAGE:${{ steps.v.outputs.version }}" "$IMAGE:${{ steps.v.outputs.version }}-${{ matrix.arch }}"
+          docker push -q "$IMAGE:${{ steps.v.outputs.version }}-${{ matrix.arch }}"
+  publish:
+    if: github.event_name == 'push'
+    needs: image
+    runs-on: ubuntu-24.04
+    permissions: { contents: write, packages: write }
+    env: { GH_TOKEN: "${{ github.token }}", V: "${{ needs.image.outputs.version }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          set -euo pipefail
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V is already out"; exit 0; fi
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker buildx imagetools create -t "$IMAGE:$V" -t "$IMAGE:latest" "$IMAGE:$V-amd64" "$IMAGE:$V-arm64"
+          gh release create "v$V" deployment/install.sh --target "$GITHUB_SHA" --latest --title "DarkWhisper $V" --notes-file "docs/release-notes/v$V.md"
