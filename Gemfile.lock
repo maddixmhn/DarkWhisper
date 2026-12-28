@@ -1084,6 +1084,7 @@ DEPENDENCIES
   image_processing
   iso-639
   jbuilder
+  json (< 3)
   json_refs
   json_schemer
   judoscale-rails
