@@ -2,7 +2,7 @@
 
 # DarkWhisper
 
-[English](README.md) · [سایت](https://whisker-site.vercel.app)
+[English](README.md) · [سایت](https://darkwhisper.maddix.ir)
 
 **گفتگو با مشتری، دور از چشم دیگران.**
 

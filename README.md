@@ -9,7 +9,7 @@
 [![Based on Chatwoot 4.21](https://img.shields.io/badge/based%20on-Chatwoot%204.21-f3ead7?style=flat-square&labelColor=0d0f14)](https://github.com/chatwoot/chatwoot)
 [![CI](https://img.shields.io/github/actions/workflow/status/maddixmhn/DarkWhisper/ci.yml?style=flat-square&labelColor=0d0f14&label=tests)](https://github.com/maddixmhn/DarkWhisper/actions)
 
-[Site](https://whisker-site.vercel.app) · [Quick start](#quick-start) · [Private mode](#private-mode) · [فارسی](README.fa.md)
+[Site](https://darkwhisper.maddix.ir) · [Quick start](#quick-start) · [Private mode](#private-mode) · [فارسی](README.fa.md)
 
 </div>
 
